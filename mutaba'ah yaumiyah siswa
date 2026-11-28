@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutaba'ah Yaumiyah Santri - SMAIT Al Ishlah Gorontalo</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS Variables & Soft Aesthetic Pastel Styling -->
+  <style>
+    :root {
+      --pink-primary: #E8B7C8;
+      --pink-soft: #F7E3EA;
+      --pink-light: #FFF2F6;
+      --pink-dark: #C9829C;
+
+      --cream-primary: #F7F0E5;
+      --cream-soft: #FFFDF8;
+      --cream-dark: #E9DDCC;
+
+      --chocolate-primary: #8B6555;
+      --chocolate-dark: #5D4037;
+      --chocolate-soft: #B89582;
+
+      --sage-soft: #DDE8DA;
+      --success: #789879;
+      --warning: #D6A56A;
+      --danger-soft: #E8B5B5;
+
+      --text-primary: #4F403B;
+      --text-secondary: #89766D;
+      --white: #FFFFFF;
+
+      --border-radius-card: 20px;
+      --border-radius-button: 12px;
+      --shadow-soft: 0 8px 24px rgba(139, 101, 85, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: var(--cream-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--chocolate-dark);
+    }
+
+    /* Container & Layout */
+    .app-header {
+      background-color: var(--cream-soft);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      background-color: var(--pink-soft);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--chocolate-primary);
+    }
+
+    .brand-title h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Card Components */
+    .card {
+      background-color: var(--white);
+      border-radius: var(--border-radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--pink-light);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Forms & Buttons */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: var(--border-radius-button);
+      font-family: inherit;
+      background-color: var(--cream-soft);
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--pink-dark);
+      background-color: var(--white);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius-button);
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--pink-primary);
+      color: var(--chocolate-dark);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--pink-dark);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background-color: var(--cream-dark);
+      color: var(--chocolate-dark);
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      max-width: 420px;
+      margin: 4rem auto;
+    }
+
+    /* Dashboard Badges & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background-color: var(--pink-light);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--chocolate-primary);
+    }
+
+    /* Checklist List */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background-color: var(--cream-soft);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--cream-dark);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      background-color: var(--chocolate-dark);
+      color: var(--white);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: none;
+      z-index: 1000;
+    }
+
+    /* Hidden Utility */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER APLIKASI -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">
+        <i data-lucide="book-open-check"></i>
+      </div>
+      <div class="brand-title">
+        <h1>MUTABA'AH SANTRI</h1>
+        <p>SMAIT Al Ishlah Gorontalo</p>
+      </div>
+    </div>
+    <div id="user-profile-header" class="hidden" style="display: flex; align-items: center; gap: 1rem;">
+      <span id="user-display-name" style="font-weight: 600; font-size: 0.9rem;"></span>
+      <button class="btn btn-secondary" onclick="logout()" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+        <i data-lucide="log-out" style="width: 14px;"></i> Keluar
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+    
+    <!-- SECTION 1: LOGIN FORM -->
+    <section id="sec-login" class="login-wrapper">
+      <div class="card">
+        <h2 style="margin-bottom: 0.5rem; text-align: center;">Assalamu'alaikum</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.9rem;">
+          Silakan masuk untuk melanjutkan pembinaan.
+        </p>
+        <form id="form-login" onsubmit="event.preventDefault(); submitLogin();">
+          <div class="form-group">
+            <label for="input-username">Username</label>
+            <input type="text" id="input-username" class="form-control" placeholder="Masukkan username" required>
+          </div>
+          <div class="form-group">
+            <label for="input-password">Password</label>
+            <input type="password" id="input-password" class="form-control" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            <i data-lucide="arrow-right-circle"></i> Masuk Sekarang
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DASHBOARD SISWA -->
+    <section id="sec-dashboard-siswa" class="hidden">
+      <div class="card">
+        <h2 id="student-welcome-name">Ahlan wa Sahlan</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Mari jaga istiqamah dan pembinaan hari ini.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-card">
+          <div class="stat-icon"><i data-lucide="award"></i></div>
+          <div>
+            <h4 id="stat-positive-points">0 Poin</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Poin Positif Hari Ini</p>
+          </div>
+        </div>
+        <div class="stat-card" style="background-color: var(--cream-soft);">
+          <div class="stat-icon"><i data-lucide="check-circle"></i></div>
+          <div>
+            <h4 id="stat-completed-tasks">0 Kegiatan</h4>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Selesai Terisi</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3 style="margin-bottom: 1rem;">Form Mutaba'ah Harian</h3>
+        <form id="form-mutabaah-siswa" onsubmit="event.preventDefault(); submitMutabaah();">
+          <div id="checklist-activities-container">
+            <!-- Dynamic Activities Checkboxes Go Here -->
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+            <i data-lucide="save"></i> Simpan Mutaba'ah
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DASHBOARD SUPERVISOR (MUSYRIF/MUSYRIFAH) -->
+    <section id="sec-dashboard-supervisor" class="hidden">
+      <div class="card">
+        <h2>Dashboard Pembina Asrama</h2>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Verifikasi dan pantau mutaba'ah santri binaan.</p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 1rem;">Antrean Verifikasi Mutaba'ah</h3>
+        <div id="supervisor-pending-list">
+          <p style="color: var(--text-secondary);">Memuat data santri binaan...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast">Notifikasi pesan di sini</div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // SPESIFIKASI API BACKEND (DEPLOYMENT WEB APP URL)
+    // Ganti URL berikut sesuai Deployment Apps Script Anda
+    // =========================================================================
+    const API_URL = " https://script.google.com/macros/s/AKfycbxfKErP7ESmaiHFIp34g4h-MFBk1V0l-FulwZMuYfzGyZLYoh5CWRUhYeYtgn8ZMPeH1w/exec";
+
+    let currentSessionToken = localStorage.getItem("MUTABAAH_SESSION_TOKEN") || null;
+    let currentUserProfile = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      lucide.createIcons();
+      if (currentSessionToken) {
+        checkSessionValidity();
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.innerText = message;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 3000);
+    }
+
+    async function apiCall(action, payload = {}) {
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: action,
+            sessionToken: currentSessionToken,
+            payload: payload
+          })
+        });
+        return await response.json();
+      } catch (err) {
+        console.error("API Error:", err);
+        return { success: false, message: "Gagal terhubung ke server backend." };
+      }
+    }
+
+    async function submitLogin() {
+      const uname = document.getElementById("input-username").value.trim();
+      const pass = document.getElementById("input-password").value.trim();
+
+      if (!uname || !pass) {
+        showToast("Username dan password wajib diisi.");
+        return;
+      }
+
+      const res = await apiCall("login", { username: uname, password: pass });
+      if (res.success) {
+        currentSessionToken = res.data.token;
+        currentUserProfile = res.data.user;
+        localStorage.setItem("MUTABAAH_SESSION_TOKEN", currentSessionToken);
+        showToast("Login berhasil!");
+        renderRoleDashboard();
+      } else {
+        showToast(res.message || "Login gagal.");
+      }
+    }
+
+    async function checkSessionValidity() {
+      const res = await apiCall("validateSession");
+      if (res.success) {
+        currentUserProfile = res.data.session;
+        renderRoleDashboard();
+      } else {
+        logout();
+      }
+    }
+
+    function logout() {
+      if (currentSessionToken) {
+        apiCall("logout");
+      }
+      currentSessionToken = null;
+      currentUserProfile = null;
+      localStorage.removeItem("MUTABAAH_SESSION_TOKEN");
+      
+      document.getElementById("sec-login").classList.remove("hidden");
+      document.getElementById("sec-dashboard-siswa").classList.add("hidden");
+      document.getElementById("sec-dashboard-supervisor").classList.add("hidden");
+      document.getElementById("user-profile-header").classList.add("hidden");
+      showToast("Anda telah keluar dari aplikasi.");
+    }
+
+    function renderRoleDashboard() {
+      document.getElementById("sec-login").classList.add("hidden");
+      document.getElementById("user-profile-header").classList.remove("hidden");
+      document.getElementById("user-display-name").innerText = currentUserProfile.display_name || currentUserProfile.username;
+
+      if (currentUserProfile.role === "SISWA") {
+        document.getElementById("sec-dashboard-siswa").classList.remove("hidden");
+        loadStudentDashboard();
+      } else if (currentUserProfile.role === "MUSYRIF" || currentUserProfile.role === "MUSYRIFAH") {
+        document.getElementById("sec-dashboard-supervisor").classList.remove("hidden");
+        loadSupervisorDashboard();
+      }
+    }
+
+    async function loadStudentDashboard() {
+      const res = await apiCall("getMyDashboard");
+      if (res.success) {
+        const data = res.data;
+        document.getElementById("student-welcome-name").innerText = "Ahlan wa Sahlan, " + (data.studentProfile ? data.studentProfile.student_name : "");
+        document.getElementById("stat-positive-points").innerText = data.pointsSummary.positive + " Poin";
+        document.getElementById("stat-completed-tasks").innerText = data.todayRecords.length + " Kegiatan";
+
+        const container = document.getElementById("checklist-activities-container");
+        container.innerHTML = "";
+        data.activities.forEach(act => {
+          const isDone = data.todayRecords.some(r => String(r.activity_id) === String(act.activity_id) && r.completed);
+          container.innerHTML += `
+            <div class="checklist-item">
+              <div>
+                <strong>${act.activity_name}</strong>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">${act.description || ''}</p>
+              </div>
+              <input type="checkbox" data-act-id="${act.activity_id}" ${isDone ? 'checked disabled' : ''} style="width: 20px; height: 20px;">
+            </div>
+          `;
+        });
+      }
+    }
+
+    async function submitMutabaah() {
+      const checkboxes = document.querySelectorAll("#checklist-activities-container input[type='checkbox']:not([disabled])");
+      const items = [];
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          items.push({
+            activity_id: cb.getAttribute("data-act-id"),
+            completed: true,
+            quantity: 1
+          });
+        }
+      });
+
+      if (items.length === 0) {
+        showToast("Pilih minimal satu kegiatan untuk disimpan.");
+        return;
+      }
+
+      const res = await apiCall("submitMutabaah", { items: items });
+      if (res.success) {
+        showToast("Mutaba'ah harian berhasil tersimpan!");
+        loadStudentDashboard();
+      } else {
+        showToast(res.message || "Gagal menyimpan mutaba'ah.");
+      }
+    }
+
+    async function loadSupervisorDashboard() {
+      const res = await apiCall("getSupervisorDashboard");
+      if (res.success) {
+        const data = res.data;
+        const container = document.getElementById("supervisor-pending-list");
+        if (data.pendingRecords.length === 0) {
+          container.innerHTML = "<p style='color: var(--text-secondary);'>Tidak ada antrean verifikasi saat ini.</p>";
+          return;
+        }
+
+        container.innerHTML = "";
+        data.pendingRecords.forEach(rec => {
+          container.innerHTML += `
+            <div class="checklist-item">
+              <div>
+                <strong>ID Santri: ${rec.student_id}</strong>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Waktu Submit: ${rec.submitted_at}</p>
+              </div>
+              <button class="btn btn-primary" onclick="verifyRecord('${rec.record_id}', 'VERIFIED')" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                Verifikasi
+              </button>
+            </div>
+          `;
+        });
+      }
+    }
+
+    async function verifyRecord(recordId, status) {
+      const res = await apiCall("verifyMutabaah", { record_id: recordId, status: status, supervisor_note: "Disetujui" });
+      if (res.success) {
+        showToast("Verifikasi berhasil!");
+        loadSupervisorDashboard();
+      } else {
+        showToast("Gagal melakukan verifikasi.");
+      }
+    }
+  </script>
+</body>
+</html>
