@@ -173,42 +173,50 @@ function renderNavigationMenu(role) {
 
 /* ================= 3. SANTRI & AUTHENTICATION HANDLERS ================= */
 
+/**
+ * Direct Handler untuk Form Login (Mencegah Halaman Ter-refresh / URL ? Reload)
+ */
+async function handleLoginSubmit(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    const uInput = document.getElementById('login-username');
+    const pInput = document.getElementById('login-password');
+    const u = uInput ? uInput.value.trim() : '';
+    const p = pInput ? pInput.value.trim() : '';
+    const alertEl = document.getElementById('login-alert');
+
+    if (alertEl) alertEl.classList.add('hidden');
+
+    if (!u || !p) {
+        if (alertEl) {
+            alertEl.innerText = "Username dan password tidak boleh kosong.";
+            alertEl.classList.remove('hidden');
+        }
+        return false;
+    }
+
+    try {
+        const sessionData = await callBackend('login', { username: u, password: p });
+        CURRENT_SESSION = sessionData;
+        initDashboard();
+    } catch (err) {
+        if (alertEl) {
+            alertEl.innerText = typeof err === 'string' ? err : 'Gagal masuk. Periksa username & password.';
+            alertEl.classList.remove('hidden');
+        }
+    }
+    return false;
+}
+
 function bindLoginForm() {
     const formLogin = document.getElementById('form-login');
-    if (formLogin && !formLogin.dataset.bound) {
-        formLogin.dataset.bound = "true";
-        formLogin.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const uInput = document.getElementById('login-username');
-            const pInput = document.getElementById('login-password');
-            const u = uInput ? uInput.value.trim() : '';
-            const p = pInput ? pInput.value.trim() : '';
-            const alertEl = document.getElementById('login-alert');
-
-            if (alertEl) alertEl.classList.add('hidden');
-
-            if (!u || !p) {
-                if (alertEl) {
-                    alertEl.innerText = "Username dan password tidak boleh kosong.";
-                    alertEl.classList.remove('hidden');
-                }
-                return false;
-            }
-
-            try {
-                const sessionData = await callBackend('login', { username: u, password: p });
-                CURRENT_SESSION = sessionData;
-                initDashboard();
-            } catch (err) {
-                if (alertEl) {
-                    alertEl.innerText = typeof err === 'string' ? err : 'Gagal masuk. Periksa username & password.';
-                    alertEl.classList.remove('hidden');
-                }
-            }
-            return false;
-        });
+    if (formLogin) {
+        formLogin.onsubmit = function(e) {
+            return handleLoginSubmit(e);
+        };
     }
 }
 
