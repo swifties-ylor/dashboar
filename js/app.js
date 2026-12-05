@@ -54,8 +54,11 @@ function callBackend(action, payload = {}) {
 
         const handleMessage = (event) => {
             try {
-                const response = JSON.parse(event.data);
-                if (response.requestId === requestId || response.success !== undefined) {
+                let response = event.data;
+                if (typeof response === 'string') {
+                    response = JSON.parse(response);
+                }
+                if (response && (response.requestId === requestId || response.success !== undefined)) {
                     window.removeEventListener('message', handleMessage);
                     showLoading(false);
                     if (response.success) {
@@ -170,16 +173,29 @@ function renderNavigationMenu(role) {
 
 /* ================= 3. SANTRI & AUTHENTICATION HANDLERS ================= */
 
-document.addEventListener('DOMContentLoaded', () => {
+function bindLoginForm() {
     const formLogin = document.getElementById('form-login');
-    if (formLogin) {
+    if (formLogin && !formLogin.dataset.bound) {
+        formLogin.dataset.bound = "true";
         formLogin.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const u = document.getElementById('login-username').value.trim();
-            const p = document.getElementById('login-password').value.trim();
+            e.stopPropagation();
+
+            const uInput = document.getElementById('login-username');
+            const pInput = document.getElementById('login-password');
+            const u = uInput ? uInput.value.trim() : '';
+            const p = pInput ? pInput.value.trim() : '';
             const alertEl = document.getElementById('login-alert');
 
             if (alertEl) alertEl.classList.add('hidden');
+
+            if (!u || !p) {
+                if (alertEl) {
+                    alertEl.innerText = "Username dan password tidak boleh kosong.";
+                    alertEl.classList.remove('hidden');
+                }
+                return false;
+            }
 
             try {
                 const sessionData = await callBackend('login', { username: u, password: p });
@@ -187,13 +203,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 initDashboard();
             } catch (err) {
                 if (alertEl) {
-                    alertEl.innerText = err;
+                    alertEl.innerText = typeof err === 'string' ? err : 'Gagal masuk. Periksa username & password.';
                     alertEl.classList.remove('hidden');
                 }
             }
+            return false;
         });
     }
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindLoginForm);
+} else {
+    bindLoginForm();
+}
 
 function logout() {
     if (CURRENT_SESSION) {
