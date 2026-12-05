@@ -1,2768 +1,375 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MUTABA'AH YAUMIYAH — SMA Islam Terpadu Al-Ishlah Gorontalo</title>
-  
-  <!-- Google Fonts: Poppins (Judul) & Nunito (Isi) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Chart.js & Lucide Icons -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    :root {
-      --dusty-pink: #D9A6B3;
-      --soft-pink: #F2DCE2;
-      --cream: #FFF8EF;
-      --milk-brown: #B58F7A;
-      --cocoa-brown: #795B50;
-      --mauve: #B9A0B5;
-      --soft-green: #C8D8C0;
-      --white: #FFFFFF;
-      --danger-soft: #F8D7DA;
-      --danger-text: #842029;
-      --warn-soft: #FFF3CD;
-      --warn-text: #664D03;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --shadow-soft: 0 8px 24px rgba(121, 91, 80, 0.06);
-      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: var(--cream);
-      color: var(--cocoa-brown);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, .font-heading {
-      font-family: 'Poppins', sans-serif;
-      color: var(--cocoa-brown);
-    }
-
-    /* Mode Koneksi Lemah */
-    body.low-bandwidth * {
-      animation: none !important;
-      transition: none !important;
-      box-shadow: none !important;
-    }
-    body.low-bandwidth .decorative-svg {
-      display: none !important;
-    }
-
-    /* Utility & Layout */
-    .hidden { display: none !important; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutaba'ah Yaumiyah Santri</title>
+    <!-- Font & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: var(--radius-md);
-      border: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
-    }
+    <style>
+        :root {
+            --soft-pink: #F3D9E0;
+            --blush-pink: #F8E8EC;
+            --cream: #FFF8EF;
+            --milk-beige: #E9D8C8;
+            --milk-chocolate: #B58C76;
+            --soft-brown: #967565;
+            --dark-brown: #4D3932;
+            --white: #FFFFFF;
+            --success: #6E9B7B;
+            --warning: #D9A05B;
+            --shadow: 0 4px 15px rgba(77, 57, 50, 0.05);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+        }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
 
-    .btn-primary {
-      background-color: var(--milk-brown);
-      color: var(--white);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--cocoa-brown);
-      transform: translateY(-1px);
-    }
+        body {
+            background-color: var(--cream);
+            color: var(--dark-brown);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-    .btn-secondary {
-      background-color: var(--soft-pink);
-      color: var(--cocoa-brown);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--dusty-pink);
-      color: var(--white);
-    }
+        /* Layout & Container */
+        #app {
+            display: flex;
+            flex: 1;
+            min-height: 100vh;
+        }
 
-    .btn-success {
-      background-color: var(--soft-green);
-      color: var(--cocoa-brown);
-    }
+        .auth-container {
+            max-width: 420px;
+            margin: auto;
+            padding: 2.5rem;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            width: 90%;
+            border: 1px solid var(--blush-pink);
+        }
 
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--dusty-pink);
-      color: var(--cocoa-brown);
-    }
-    .btn-outline:hover:not(:disabled) {
-      background: var(--soft-pink);
-    }
+        .sidebar {
+            width: 260px;
+            background: var(--white);
+            border-right: 1px solid var(--milk-beige);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+        }
 
-    .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 10px;
-    }
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-width: 1200px;
+        }
 
-    .card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(217, 166, 179, 0.22);
-      margin-bottom: 20px;
-    }
+        /* Typography */
+        h1, h2, h3 { font-weight: 700; color: var(--dark-brown); }
+        h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+        p { font-size: 0.95rem; color: var(--soft-brown); line-height: 1.5; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .badge-green { background: var(--soft-green); color: #2d4724; }
-    .badge-pink { background: var(--soft-pink); color: var(--cocoa-brown); }
-    .badge-mauve { background: #ece3eb; color: #5b4458; }
-    .badge-warn { background: var(--warn-soft); color: var(--warn-text); }
-    .badge-danger { background: var(--danger-soft); color: var(--danger-text); }
+        /* UI Components */
+        .btn {
+            background: var(--milk-chocolate);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
 
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      color: var(--cocoa-brown);
-    }
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--soft-pink);
-      background: var(--cream);
-      color: var(--cocoa-brown);
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    }
-    .form-control:focus {
-      outline: none;
-      border-color: var(--dusty-pink);
-      background: var(--white);
-    }
+        .btn:hover { background: var(--soft-brown); transform: translateY(-1px); }
+        .btn-secondary { background: var(--blush-pink); color: var(--dark-brown); }
+        .btn-secondary:hover { background: var(--soft-pink); }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
 
-    /* Toast Notification */
-    #toast-container {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-    }
-    .toast {
-      background: var(--white);
-      border-left: 5px solid var(--milk-brown);
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      box-shadow: 0 10px 30px rgba(121, 91, 80, 0.15);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      animation: slideIn 0.3s ease;
-    }
-    .toast.success { border-left-color: #7ca36b; }
-    .toast.error { border-left-color: #c96a78; }
-    @keyframes slideIn {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
 
-    /* Loading Overlay */
-    #global-loader {
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 248, 239, 0.78);
-      backdrop-filter: blur(3px);
-      z-index: 9998;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .spinner {
-      width: 42px;
-      height: 42px;
-      border: 4px solid var(--soft-pink);
-      border-top-color: var(--milk-brown);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
 
-    /* =========================================
-       HALAMAN LOGIN
-       ========================================= */
-    #login-view {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, var(--cream) 0%, var(--soft-pink) 100%);
-    }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--milk-beige);
+            border-radius: var(--radius-sm);
+            background: var(--cream);
+            color: var(--dark-brown);
+            font-size: 0.95rem;
+        }
 
-    .login-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--white);
-      border-radius: 20px;
-      padding: 34px 28px;
-      box-shadow: 0 16px 40px rgba(121, 91, 80, 0.1);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--milk-chocolate);
+            background: var(--white);
+        }
 
-    .islamic-arch-header {
-      background: var(--soft-pink);
-      margin: -34px -28px 24px -28px;
-      padding: 28px 24px 22px 24px;
-      border-bottom-left-radius: 50% 24px;
-      border-bottom-right-radius: 50% 24px;
-    }
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--blush-pink);
+            box-shadow: var(--shadow);
+        }
 
-    .password-wrapper {
-      position: relative;
-    }
-    .password-toggle {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--milk-brown);
-      cursor: pointer;
-    }
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
 
-    /* =========================================
-       APP SHELL (SIDEBAR + MAIN CONTENT)
-       ========================================= */
-    #app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
+        .badge-success { background: #E2F0D9; color: #385723; }
+        .badge-warning { background: #FFF2CC; color: #806000; }
+        .badge-info { background: var(--blush-pink); color: var(--dark-brown); }
 
-    .sidebar {
-      width: 270px;
-      background: var(--white);
-      border-right: 1px solid var(--soft-pink);
-      display: flex;
-      flex-direction: column;
-      transition: var(--transition);
-      z-index: 1000;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-    }
+        /* Checklist Items */
+        .checklist-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
 
-    .sidebar.collapsed {
-      transform: translateX(-100%);
-    }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--cream);
+            border: 1px solid var(--milk-beige);
+        }
 
-    .sidebar-header {
-      padding: 22px 20px;
-      background: var(--soft-pink);
-      border-bottom-right-radius: 20px;
-    }
+        .btn-toggle-group {
+            display: flex;
+            gap: 0.5rem;
+        }
 
-    .sidebar-nav {
-      flex: 1;
-      padding: 16px 12px;
-      overflow-y: auto;
-    }
+        .btn-toggle {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--milk-beige);
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      color: var(--cocoa-brown);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: var(--transition);
-      margin-bottom: 6px;
-      border: none;
-      background: transparent;
-      width: 100%;
-      text-align: left;
-    }
+        .btn-toggle.active-YES { background: var(--milk-chocolate); color: var(--white); border-color: var(--milk-chocolate); }
+        .btn-toggle.active-NO { background: var(--soft-pink); color: var(--dark-brown); border-color: var(--soft-pink); }
+        .btn-toggle.active-EXCUSED { background: var(--milk-beige); color: var(--dark-brown); border-color: var(--milk-beige); }
 
-    .nav-item:hover {
-      background: var(--cream);
-    }
+        /* Nav Menu */
+        .nav-menu {
+            list-style: none;
+            margin-top: 2rem;
+        }
 
-    .nav-item.active {
-      background: var(--dusty-pink);
-      color: var(--white);
-    }
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--soft-brown);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
 
-    .main-wrapper {
-      flex: 1;
-      margin-left: 270px;
-      display: flex;
-      flex-direction: column;
-      transition: var(--transition);
-      min-width: 0;
-    }
+        .nav-item:hover, .nav-item.active {
+            background: var(--blush-pink);
+            color: var(--dark-brown);
+            font-weight: 600;
+        }
 
-    .main-wrapper.expanded {
-      margin-left: 0;
-    }
+        /* Responsive Mobile Nav */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 1px solid var(--milk-beige);
+            padding: 0.5rem;
+            justify-content: space-around;
+            z-index: 100;
+        }
 
-    .topbar {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--soft-pink);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 900;
-    }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .mobile-nav { display: flex; }
+            .main-content { padding: 1rem 1rem 5rem 1rem; }
+            #app { flex-direction: column; }
+        }
 
-    .content-area {
-      padding: 24px;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    /* Grid Sistem Responsif */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-
-    @media (max-width: 992px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.mobile-open { transform: translateX(0); }
-      .main-wrapper { margin-left: 0 !important; }
-      .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 600px) {
-      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .content-area { padding: 16px; }
-    }
-
-    /* Stat Card */
-    .stat-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      border: 1px solid var(--soft-pink);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .stat-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--soft-pink);
-      color: var(--cocoa-brown);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* Mutaba'ah Checklist Item */
-    .indicator-category-title {
-      background: var(--soft-pink);
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin: 18px 0 12px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .indicator-item {
-      background: var(--cream);
-      border: 1.5px solid rgba(217, 166, 179, 0.35);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      transition: var(--transition);
-    }
-    .indicator-item.checked {
-      background: rgba(200, 216, 192, 0.25);
-      border-color: var(--soft-green);
-    }
-
-    .custom-checkbox {
-      width: 22px;
-      height: 22px;
-      accent-color: var(--milk-brown);
-      cursor: pointer;
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: var(--soft-pink);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--dusty-pink), var(--milk-brown));
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    /* Tabel Responsif */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-    th {
-      background: var(--soft-pink);
-      color: var(--cocoa-brown);
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      text-align: left;
-      padding: 12px 14px;
-    }
-    th:first-child { border-top-left-radius: 12px; }
-    th:last-child { border-top-right-radius: 12px; }
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--soft-pink);
-    }
-    tr:hover td { background: rgba(255, 248, 239, 0.7); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(121, 91, 80, 0.45);
-      z-index: 2000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: var(--white);
-      border-radius: 20px;
-      max-width: 640px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-    }
-
-    /* Banner Motivasi */
-    .motivation-banner {
-      background: linear-gradient(120deg, var(--soft-pink), #f7eae4);
-      border-radius: var(--radius-lg);
-      padding: 18px 22px;
-      border-left: 5px solid var(--dusty-pink);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    /* Print Styles untuk Unduh Laporan PDF */
-    @media print {
-      .sidebar, .topbar, .no-print { display: none !important; }
-      .main-wrapper { margin-left: 0 !important; }
-      .card { box-shadow: none !important; border: 1px solid #ccc !important; }
-      body { background: #fff !important; }
-    }
-  </style>
+        .hidden { display: none !important; }
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--soft-pink);
+            border-top: 4px solid var(--milk-chocolate);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
 </head>
 <body>
 
-  <!-- Toast Container -->
-  <div id="toast-container"></div>
-
-  <!-- Global Loading Overlay -->
-  <div id="global-loader" class="hidden">
-    <div class="spinner"></div>
-    <p id="loader-text" style="font-weight: 700; color: var(--cocoa-brown);">Memuat data dengan aman...</p>
-  </div>
-
-  <!-- =====================================================================
-       1. HALAMAN LOGIN
-       ===================================================================== -->
-  <section id="login-view">
-    <div class="login-card">
-      <div class="islamic-arch-header">
-        <!-- Ilustrasi Islami Minimalis (Kubah & Bulan Sabit Pastel) -->
-        <svg class="decorative-svg" width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin: 0 auto 8px auto; display:block;">
-          <circle cx="32" cy="32" r="30" fill="#FFF8EF"/>
-          <path d="M32 12C22 18 16 25 16 34H48C48 25 42 18 32 12Z" fill="#D9A6B3"/>
-          <rect x="18" y="34" width="28" height="16" rx="2" fill="#B58F7A"/>
-          <path d="M28 50V41C28 38.7909 29.7909 37 32 37C34.2091 37 36 38.7909 36 41V50H28Z" fill="#FFF8EF"/>
-          <circle cx="32" cy="9" r="2" fill="#795B50"/>
-        </svg>
-        <p style="font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; color: var(--cocoa-brown); text-transform: uppercase;">
-          SMA Islam Terpadu Al-Ishlah Gorontalo
-        </p>
-        <h1 style="font-size: 1.55rem; margin-top: 4px; color: var(--cocoa-brown);">MUTABA'AH YAUMIYAH</h1>
-        <p style="font-size: 0.84rem; color: var(--cocoa-brown); opacity: 0.88; margin-top: 4px;">
-          "Menumbuhkan Kebiasaan Baik, Menguatkan Ibadah, Membangun Generasi Berakhlak."
-        </p>
-      </div>
-
-      <form id="login-form" novalidate>
-        <div class="form-group" style="text-align: left;">
-          <label class="form-label" for="login-username">Username / ID Pengguna</label>
-          <input type="text" id="login-username" class="form-control" placeholder="Masukkan username Anda" autocomplete="username" required>
-        </div>
-
-        <div class="form-group" style="text-align: left;">
-          <label class="form-label" for="login-password">Kata Sandi</label>
-          <div class="password-wrapper">
-            <input type="password" id="login-password" class="form-control" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
-            <button type="button" class="password-toggle" id="toggle-pass-btn" aria-label="Tampilkan atau sembunyikan kata sandi">
-              <i data-lucide="eye" style="width:18px; height:18px;"></i>
-            </button>
-          </div>
-        </div>
-
-        <div id="login-error-box" class="hidden" style="background: var(--danger-soft); color: var(--danger-text); padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 14px; text-align: left;"></div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 0.98rem;">
-          <i data-lucide="log-in" style="width:18px; height:18px;"></i> Masuk ke Dashboard
-        </button>
-      </form>
-
-      <div style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--dusty-pink); font-size: 0.78rem; color: var(--cocoa-brown); opacity: 0.85;">
-        <p><strong>Prinsip Pembinaan:</strong> Membina, bukan menghakimi. Data ibadah dilindungi kerahasiaannya dan hanya dapat diakses oleh pihak berwenang.</p>
-      </div>
+    <div id="loading" class="loading-overlay hidden">
+        <div class="spinner"></div>
     </div>
-  </section>
 
-  <!-- =====================================================================
-       2. SHELL UTAMA APLIKASI (SETELAH LOGIN)
-       ===================================================================== -->
-  <div id="app-shell" class="hidden">
-    <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar">
-      <div class="sidebar-header">
-        <div style="display:flex; align-items:center; justify-content:space-between;">
-          <div>
-            <span class="badge badge-pink" id="role-badge-display" style="background: var(--white);">ROLE</span>
-            <h2 style="font-size: 1.12rem; margin-top: 6px;">MUTABA'AH</h2>
-            <p style="font-size: 0.74rem; opacity: 0.85;">SMA IT Al-Ishlah Gorontalo</p>
-          </div>
-          <button id="close-sidebar-mobile" class="btn btn-sm btn-outline hidden" aria-label="Tutup Menu">
-            <i data-lucide="x" style="width:16px; height:16px;"></i>
-          </button>
-        </div>
-      </div>
+    <!-- Hidden Form Iframe untuk Communication Bypass -->
+    <iframe name="gas_target" id="gas_target" style="display:none;"></iframe>
+    <form id="gas_form" method="POST" target="gas_target" style="display:none;">
+        <input type="hidden" name="payload" id="gas_payload">
+    </form>
 
-      <!-- Switcher Peran Ganda (Khusus Pengguna Multi-Role seperti Admin + Pembina) -->
-      <div id="multi-role-switcher" class="hidden" style="padding: 12px 14px 0 14px;">
-        <label style="font-size: 0.75rem; font-weight: 700; display:block; margin-bottom:4px;">Ganti Tampilan Peran:</label>
-        <select id="active-role-select" class="form-control" style="padding: 7px 10px; font-size: 0.84rem;"></select>
-      </div>
-
-      <nav class="sidebar-nav" id="sidebar-nav-list">
-        <!-- Menu dirender dinamis sesuai role aktif -->
-      </nav>
-
-      <div style="padding: 14px; border-top: 1px solid var(--soft-pink);">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom: 10px; font-size: 0.8rem;">
-          <span>Mode Koneksi Lemah</span>
-          <input type="checkbox" id="low-bandwidth-toggle" class="custom-checkbox" style="width:18px; height:18px;">
-        </div>
-        <button id="logout-btn" class="btn btn-outline" style="width: 100%;">
-          <i data-lucide="log-out" style="width:16px; height:16px;"></i> Keluar Aman
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Wrapper -->
-    <div id="main-wrapper" class="main-wrapper">
-      <header class="topbar no-print">
-        <div style="display:flex; align-items:center; gap: 12px;">
-          <button id="toggle-sidebar-btn" class="btn btn-secondary btn-sm" aria-label="Buka/Tutup Sidebar">
-            <i data-lucide="menu" style="width:18px; height:18px;"></i>
-          </button>
-          <div>
-            <h3 id="topbar-page-title" style="font-size: 1.05rem;">Dashboard</h3>
-            <p id="topbar-date" style="font-size: 0.76rem; opacity: 0.8;"></p>
-          </div>
-        </div>
-
-        <div style="display:flex; align-items:center; gap: 10px;">
-          <span id="connection-status-badge" class="badge badge-green">
-            <i data-lucide="wifi" style="width:13px; height:13px;"></i> Terhubung
-          </span>
-          <div style="text-align: right;">
-            <div id="topbar-user-name" style="font-weight: 700; font-size: 0.88rem;">Nama Pengguna</div>
-            <div id="topbar-user-id" style="font-size: 0.72rem; opacity: 0.75;">ID</div>
-          </div>
-        </div>
-      </header>
-
-      <main class="content-area" id="dynamic-view-container">
-        <!-- Konten halaman aktif dirender di sini -->
-      </main>
-    </div>
-  </div>
-
-  <!-- Modal Dinamis -->
-  <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--soft-pink);">
-        <h3 id="modal-title" style="font-size: 1.1rem;">Judul Modal</h3>
-        <button id="modal-close-btn" class="btn btn-sm btn-secondary">
-          <i data-lucide="x" style="width:16px; height:16px;"></i>
-        </button>
-      </div>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <script>
-    /**
-     * ============================================================================
-     * KONFIGURASI API BACKEND GOOGLE APPS SCRIPT
-     * ============================================================================
-     */
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxzDQPq8zPj6WNSsy3MdygoY8LLw1m7BywjGtcF5oOE1ubEOzA6GchgwESfL_WvvWtQIg/exec";
-
-    // State Aplikasi Global (Hanya menyimpan token sesi & metadata non-sensitif di sessionStorage)
-    const AppState = {
-      token: sessionStorage.getItem("mutabaah_token") || "",
-      user: JSON.parse(sessionStorage.getItem("mutabaah_user") || "null"),
-      activeRole: sessionStorage.getItem("mutabaah_active_role") || "",
-      currentPage: "dashboard",
-      motivasiList: [
-        "Sedikit demi sedikit, kebiasaan baik akan tumbuh.",
-        "Konsistensi lebih bermakna daripada sekadar banyaknya catatan.",
-        "Setiap usaha baik layak diapresiasi.",
-        "Mari terus memperbaiki diri dengan penuh keikhlasan."
-      ],
-      chartInstance: null,
-      cache: {}
-    };
-
-    // ============================================================================
-    // 1. UTILITAS KOMUNIKASI API LINTAS-ORIGIN (GITHUB PAGES -> APPS SCRIPT)
-    // ============================================================================
-    async function apiCall(action, payload = {}, showLoading = true) {
-      if (GAS_WEB_APP_URL.includes("PASTE_YOUR_DEPLOYMENT_ID") || GAS_WEB_APP_URL.includes("TEMPEL_URL_ANDA_DI_SINI")) {
-        showToast("URL Backend Google Apps Script belum dikonfigurasi pada index.html.", "error");
-        throw new Error("GAS_WEB_APP_URL belum diatur.");
-      }
-
-      if (showLoading) toggleLoader(true);
-      try {
-        // Menggunakan text/plain tanpa custom header untuk menghindari CORS Preflight OPTIONS
-        const response = await fetch(GAS_WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: action,
-            token: AppState.token,
-            payload: payload
-          })
-        });
-
-        const result = await response.json();
-
-        if (!result.success) {
-          if (result.code === 401) {
-            handleForceLogout();
-          }
-          throw new Error(result.message || "Permintaan ditolak oleh server.");
-        }
-
-        return result;
-      } catch (err) {
-        if (!navigator.onLine) {
-          updateConnectionBadge(false);
-        }
-        throw err;
-      } finally {
-        if (showLoading) toggleLoader(false);
-      }
-    }
-
-    function toggleLoader(show, text = "Memproses data...") {
-      const loader = document.getElementById("global-loader");
-      document.getElementById("loader-text").textContent = text;
-      loader.classList.toggle("hidden", !show);
-    }
-
-    function showToast(message, type = "info") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      toast.className = `toast ${type}`;
-      const iconName = type === "success" ? "check-circle" : (type === "error" ? "alert-circle" : "info");
-      toast.innerHTML = `
-        <i data-lucide="${iconName}" style="width:20px; height:20px; flex-shrink:0; margin-top:2px;"></i>
-        <div style="font-size:0.88rem; font-weight:600;">${escapeHtml(message)}</div>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        setTimeout(() => toast.remove(), 300);
-      }, 4200);
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    function getRandomMotivation() {
-      const list = AppState.motivasiList;
-      return list[Math.floor(Math.random() * list.length)];
-    }
-
-    function openModal(title, htmlContent) {
-      document.getElementById("modal-title").textContent = title;
-      document.getElementById("modal-body").innerHTML = htmlContent;
-      document.getElementById("modal-backdrop").classList.remove("hidden");
-      lucide.createIcons();
-    }
-
-    function closeModal() {
-      document.getElementById("modal-backdrop").classList.add("hidden");
-    }
-
-    // ============================================================================
-    // 2. AUTENTIKASI & INISIALISASI SESI
-    // ============================================================================
-    document.addEventListener("DOMContentLoaded", () => {
-      lucide.createIcons();
-      setupEventListeners();
-      updateConnectionBadge(navigator.onLine);
-
-      if (AppState.token && AppState.user) {
-        initAuthenticatedShell();
-      } else {
-        showLoginView();
-      }
-    });
-
-    function setupEventListeners() {
-      // Toggle Password Visibility
-      document.getElementById("toggle-pass-btn").addEventListener("click", () => {
-        const input = document.getElementById("login-password");
-        input.type = input.type === "password" ? "text" : "password";
-      });
-
-      // Submit Login
-      document.getElementById("login-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const username = document.getElementById("login-username").value.trim();
-        const password = document.getElementById("login-password").value;
-        const errBox = document.getElementById("login-error-box");
-        errBox.classList.add("hidden");
-
-        if (!username || !password) {
-          errBox.textContent = "Harap isi username dan kata sandi.";
-          errBox.classList.remove("hidden");
-          return;
-        }
-
-        try {
-          const res = await apiCall("loginUser", { username, password });
-          AppState.token = res.data.token;
-          AppState.user = res.data.user;
-          AppState.activeRole = res.data.user.roles[0];
-
-          sessionStorage.setItem("mutabaah_token", AppState.token);
-          sessionStorage.setItem("mutabaah_user", JSON.stringify(AppState.user));
-          sessionStorage.setItem("mutabaah_active_role", AppState.activeRole);
-
-          document.getElementById("login-password").value = "";
-          showToast(res.message, "success");
-          initAuthenticatedShell();
-        } catch (err) {
-          errBox.textContent = err.message;
-          errBox.classList.remove("hidden");
-        }
-      });
-
-      // Logout Aman
-      document.getElementById("logout-btn").addEventListener("click", async () => {
-        try {
-          await apiCall("logoutUser", {}, false);
-        } catch (e) {
-          // Abaikan error jaringan saat logout, tetap bersihkan sesi lokal
-        }
-        handleForceLogout("Anda telah keluar dengan aman.");
-      });
-
-      // Toggle Sidebar Desktop & Mobile
-      document.getElementById("toggle-sidebar-btn").addEventListener("click", () => {
-        const sidebar = document.getElementById("sidebar");
-        const main = document.getElementById("main-wrapper");
-        if (window.innerWidth <= 992) {
-          sidebar.classList.toggle("mobile-open");
-        } else {
-          sidebar.classList.toggle("collapsed");
-          main.classList.toggle("expanded");
-        }
-      });
-
-      document.getElementById("close-sidebar-mobile").addEventListener("click", () => {
-        document.getElementById("sidebar").classList.remove("mobile-open");
-      });
-
-      // Switcher Multi-Role (Untuk pengguna yang berperan sebagai Admin sekaligus Musyrif/Musyrifah)
-      document.getElementById("active-role-select").addEventListener("change", (e) => {
-        AppState.activeRole = e.target.value;
-        sessionStorage.setItem("mutabaah_active_role", AppState.activeRole);
-        AppState.currentPage = "dashboard";
-        renderSidebarNavigation();
-        navigateTo("dashboard");
-        showToast(`Beralih tampilan ke peran: ${formatRoleLabel(AppState.activeRole)}`, "info");
-      });
-
-      // Mode Koneksi Lemah
-      const lowBwToggle = document.getElementById("low-bandwidth-toggle");
-      lowBwToggle.checked = sessionStorage.getItem("mutabaah_low_bw") === "1";
-      document.body.classList.toggle("low-bandwidth", lowBwToggle.checked);
-      lowBwToggle.addEventListener("change", (e) => {
-        document.body.classList.toggle("low-bandwidth", e.target.checked);
-        sessionStorage.setItem("mutabaah_low_bw", e.target.checked ? "1" : "0");
-        showToast(e.target.checked ? "Mode Koneksi Lemah diaktifkan (hemat data)." : "Mode tampilan normal aktif.", "info");
-      });
-
-      // Tutup Modal
-      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
-      document.getElementById("modal-backdrop").addEventListener("click", (e) => {
-        if (e.target.id === "modal-backdrop") closeModal();
-      });
-
-      // Pantau Status Jaringan Browser
-      window.addEventListener("online", () => {
-        updateConnectionBadge(true);
-        showToast("Koneksi internet kembali terhubung.", "success");
-      });
-      window.addEventListener("offline", () => {
-        updateConnectionBadge(false);
-        showToast("Koneksi terputus. Pengisian dapat disimpan sebagai draft sementara.", "error");
-      });
-    }
-
-    function updateConnectionBadge(isOnline) {
-      const badge = document.getElementById("connection-status-badge");
-      if (isOnline) {
-        badge.className = "badge badge-green";
-        badge.innerHTML = `<i data-lucide="wifi" style="width:13px; height:13px;"></i> Terhubung`;
-      } else {
-        badge.className = "badge badge-danger";
-        badge.innerHTML = `<i data-lucide="wifi-off" style="width:13px; height:13px;"></i> Offline`;
-      }
-      lucide.createIcons();
-    }
-
-    function handleForceLogout(msg = "Sesi Anda telah berakhir. Silakan login kembali.") {
-      AppState.token = "";
-      AppState.user = null;
-      AppState.activeRole = "";
-      AppState.cache = {};
-      sessionStorage.removeItem("mutabaah_token");
-      sessionStorage.removeItem("mutabaah_user");
-      sessionStorage.removeItem("mutabaah_active_role");
-      showLoginView();
-      if (msg) showToast(msg, "info");
-    }
-
-    function showLoginView() {
-      document.getElementById("login-view").classList.remove("hidden");
-      document.getElementById("app-shell").classList.add("hidden");
-      lucide.createIcons();
-    }
-
-    function formatRoleLabel(role) {
-      const map = {
-        SANTRI: "Santri",
-        ORANG_TUA: "Orang Tua / Wali",
-        MUSYRIF: "Musyrif / Musyrifah",
-        ADMIN: "Administrator"
-      };
-      return map[role] || role;
-    }
-
-    function initAuthenticatedShell() {
-      document.getElementById("login-view").classList.add("hidden");
-      document.getElementById("app-shell").classList.remove("hidden");
-
-      document.getElementById("topbar-user-name").textContent = AppState.user.nama;
-      document.getElementById("topbar-user-id").textContent = `ID: ${AppState.user.userId}`;
-      document.getElementById("topbar-date").textContent = new Date().toLocaleDateString("id-ID", {
-        weekday: "long", year: "numeric", month: "long", day: "numeric"
-      });
-
-      // Multi-role switcher
-      const roles = AppState.user.roles || [];
-      const switcherBox = document.getElementById("multi-role-switcher");
-      const roleSelect = document.getElementById("active-role-select");
-      if (roles.length > 1) {
-        switcherBox.classList.remove("hidden");
-        roleSelect.innerHTML = roles.map(r =>
-          `<option value="${r}" ${r === AppState.activeRole ? "selected" : ""}>${formatRoleLabel(r)}</option>`
-        ).join("");
-      } else {
-        switcherBox.classList.add("hidden");
-      }
-
-      if (window.innerWidth <= 992) {
-        document.getElementById("close-sidebar-mobile").classList.remove("hidden");
-      }
-
-      renderSidebarNavigation();
-      navigateTo("dashboard");
-    }
-
-    // ============================================================================
-    // 3. NAVIGASI DINAMIS BERDASARKAN PERAN (RBAC UI)
-    // ============================================================================
-    const ROLE_MENUS = {
-      SANTRI: [
-        { id: "dashboard", label: "Dashboard & Isi Harian", icon: "check-square" },
-        { id: "riwayat", label: "Riwayat & Kalender", icon: "calendar" },
-        { id: "profil", label: "Profil & Privasi", icon: "user" }
-      ],
-      ORANG_TUA: [
-        { id: "dashboard", label: "Perkembangan Anak", icon: "heart-handshake" },
-        { id: "panduan", label: "Panduan Orang Tua", icon: "book-open" }
-      ],
-      MUSYRIF: [
-        { id: "dashboard", label: "Dashboard Pembina", icon: "layout-dashboard" },
-        { id: "binaan", label: "Daftar Binaan", icon: "users" },
-        { id: "verifikasi", label: "Perlu Verifikasi", icon: "clipboard-check" },
-        { id: "rekap", label: "Rekap Mingguan & Bulanan", icon: "bar-chart-3" }
-      ],
-      ADMIN: [
-        { id: "dashboard", label: "Dashboard Admin", icon: "shield-check" },
-        { id: "santri", label: "Manajemen Santri", icon: "graduation-cap" },
-        { id: "orangtua", label: "Manajemen Orang Tua", icon: "users" },
-        { id: "pembina", label: "Pembina & Kelompok", icon: "user-check" },
-        { id: "akun", label: "Manajemen Akun & Pilot", icon: "key-round" },
-        { id: "indikator", label: "Indikator Mutaba'ah", icon: "list-checks" },
-        { id: "rekap", label: "Rekap & Laporan", icon: "file-spreadsheet" },
-        { id: "pengaturan", label: "Pengaturan & Audit Log", icon: "settings" }
-      ]
-    };
-
-    function renderSidebarNavigation() {
-      const role = AppState.activeRole;
-      document.getElementById("role-badge-display").textContent = formatRoleLabel(role);
-      const menus = ROLE_MENUS[role] || [];
-      const navList = document.getElementById("sidebar-nav-list");
-
-      navList.innerHTML = menus.map(m => `
-        <button class="nav-item ${AppState.currentPage === m.id ? "active" : ""}" data-page="${m.id}">
-          <i data-lucide="${m.icon}" style="width:18px; height:18px;"></i>
-          <span>${m.label}</span>
-        </button>
-      `).join("");
-
-      navList.querySelectorAll(".nav-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const targetPage = btn.getAttribute("data-page");
-          if (window.innerWidth <= 992) {
-            document.getElementById("sidebar").classList.remove("mobile-open");
-          }
-          navigateTo(targetPage);
-        });
-      });
-      lucide.createIcons();
-    }
-
-    async function navigateTo(pageId) {
-      AppState.currentPage = pageId;
-      renderSidebarNavigation();
-
-      const menus = ROLE_MENUS[AppState.activeRole] || [];
-      const currentMenu = menus.find(m => m.id === pageId);
-      document.getElementById("topbar-page-title").textContent = currentMenu ? currentMenu.label : "Dashboard";
-
-      const container = document.getElementById("dynamic-view-container");
-      container.innerHTML = `<div class="card" style="text-align:center; padding:40px;"><div class="spinner" style="margin:0 auto 12px auto;"></div><p>Memuat halaman...</p></div>`;
-
-      try {
-        const role = AppState.activeRole;
-        if (role === "SANTRI") {
-          if (pageId === "dashboard") await renderSantriDashboard(container);
-          else if (pageId === "riwayat") await renderSantriRiwayat(container);
-          else if (pageId === "profil") await renderSantriProfil(container);
-        } else if (role === "ORANG_TUA") {
-          if (pageId === "dashboard") await renderParentDashboard(container);
-          else if (pageId === "panduan") renderParentGuide(container);
-        } else if (role === "MUSYRIF") {
-          if (pageId === "dashboard") await renderMentorDashboard(container, "overview");
-          else if (pageId === "binaan") await renderMentorDashboard(container, "binaan");
-          else if (pageId === "verifikasi") await renderMentorDashboard(container, "verifikasi");
-          else if (pageId === "rekap") await renderMentorRekap(container);
-        } else if (role === "ADMIN") {
-          if (pageId === "dashboard") await renderAdminDashboard(container);
-          else if (pageId === "santri") await renderAdminSantri(container);
-          else if (pageId === "orangtua") await renderAdminOrangTua(container);
-          else if (pageId === "pembina") await renderAdminPembina(container);
-          else if (pageId === "akun") await renderAdminAkun(container);
-          else if (pageId === "indikator") await renderAdminIndikator(container);
-          else if (pageId === "rekap") await renderAdminRekap(container);
-          else if (pageId === "pengaturan") await renderAdminPengaturan(container);
-        }
-      } catch (err) {
-        container.innerHTML = `
-          <div class="card" style="border-left:5px solid #c96a78;">
-            <h4>Gagal Memuat Halaman</h4>
-            <p style="margin:8px 0;">${escapeHtml(err.message)}</p>
-            <button class="btn btn-primary btn-sm" onclick="navigateTo('${pageId}')">Coba Muat Ulang</button>
-          </div>
-        `;
-      }
-      lucide.createIcons();
-    }
-
-    // ============================================================================
-    // 4. MODUL SANTRI
-    // ============================================================================
-    async function renderSantriDashboard(container) {
-      const todayIso = new Date().toISOString().split("T")[0];
-      const res = await apiCall("getStudentDashboard", { tanggal: todayIso });
-      const d = res.data;
-      AppState.cache.santriData = d;
-
-      const statusVerif = d.todayHeader ? d.todayHeader.statusVerifikasi : "Belum Diisi";
-      const badgeClass = statusVerif === "Terverifikasi" ? "badge-green" : (statusVerif === "Perlu perbaikan" ? "badge-warn" : "badge-pink");
-      const isLocked = statusVerif === "Terverifikasi";
-
-      // Kelompokkan indikator berdasarkan kategori
-      const grouped = {};
-      (d.indicators || []).forEach(ind => {
-        if (!grouped[ind.kategori]) grouped[ind.kategori] = [];
-        grouped[ind.kategori].push(ind);
-      });
-
-      // Cek apakah ada draft lokal sementara (untuk mode koneksi lemah)
-      const draftKey = `draft_mutabaah_${d.santri.santriId}_${todayIso}`;
-      const localDraft = JSON.parse(sessionStorage.getItem(draftKey) || "null");
-
-      let checklistHtml = "";
-      if (!d.indicators || d.indicators.length === 0) {
-        checklistHtml = `<div class="card" style="text-align:center; padding:32px;">
-          <i data-lucide="clipboard-list" style="width:40px; height:40px; color:var(--dusty-pink); margin-bottom:8px;"></i>
-          <h4>Belum Ada Indikator Mutaba'ah Aktif</h4>
-          <p style="font-size:0.9rem; opacity:0.85;">Admin/Pembina belum mengaktifkan daftar indikator ibadah untuk periode ini.</p>
-        </div>`;
-      } else {
-        Object.keys(grouped).forEach(cat => {
-          checklistHtml += `<div class="indicator-category-title"><i data-lucide="sparkles" style="width:16px; height:16px;"></i> ${escapeHtml(cat)}</div>`;
-          grouped[cat].forEach(ind => {
-            const existing = (d.todayDetails || []).find(x => x.indikatorId === ind.indikatorId);
-            const draftItem = localDraft ? localDraft.find(x => x.indikatorId === ind.indikatorId) : null;
-            const currentVal = draftItem ? draftItem.nilai : (existing ? existing.nilai : "");
-            const currentNote = draftItem ? draftItem.keterangan : (existing ? existing.keterangan : "");
-            const isChecked = currentVal === "Ya" || currentVal === "1" || currentVal === true;
-
-            let inputControl = "";
-            if (ind.tipeJawaban === "CHECKBOX") {
-              inputControl = `
-                <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
-                  <input type="checkbox" class="custom-checkbox ind-input" data-id="${ind.indikatorId}" data-type="CHECKBOX" ${isChecked ? "checked" : ""} ${isLocked ? "disabled" : ""}>
-                  <span>Terlaksana</span>
-                </label>`;
-            } else if (ind.tipeJawaban === "ANGKA") {
-              inputControl = `
-                <input type="number" min="0" class="form-control ind-input" style="max-width:140px; padding:7px 10px;" data-id="${ind.indikatorId}" data-type="ANGKA" placeholder="Jumlah..." value="${escapeHtml(currentVal)}" ${isLocked ? "disabled" : ""}>`;
-            } else {
-              inputControl = `
-                <select class="form-control ind-input" style="max-width:200px; padding:7px 10px;" data-id="${ind.indikatorId}" data-type="PILIHAN" ${isLocked ? "disabled" : ""}>
-                  <option value="">-- Pilih --</option>
-                  <option value="Terlaksana Penuh" ${currentVal === "Terlaksana Penuh" ? "selected" : ""}>Terlaksana Penuh</option>
-                  <option value="Sebagian" ${currentVal === "Sebagian" ? "selected" : ""}>Sebagian</option>
-                  <option value="Belum" ${currentVal === "Belum" ? "selected" : ""}>Belum</option>
-                </select>`;
-            }
-
-            checklistHtml += `
-              <div class="indicator-item ${isChecked || (currentVal && currentVal !== "0" && currentVal !== "Belum") ? "checked" : ""}">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-                  <div style="flex:1; min-width:220px;">
-                    <div style="font-weight:700; font-size:0.96rem;">${escapeHtml(ind.namaIndikator)}</div>
-                    <div style="font-size:0.82rem; opacity:0.82;">${escapeHtml(ind.deskripsi || "")}</div>
-                  </div>
-                  <div>${inputControl}</div>
+    <div id="app">
+        <!-- Auth Container (Login View) -->
+        <div id="view-login" class="auth-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fa-solid fa-heart-pulse" style="font-size: 2.5rem; color: var(--milk-chocolate);"></i>
+                <h2 style="margin-top: 0.5rem;">Mutaba'ah Yaumiyah</h2>
+                <p>Silakan masuk ke akun Anda</p>
+            </div>
+            <div id="login-alert" class="card hidden" style="background: var(--blush-pink); padding: 0.75rem; color: var(--dark-brown); font-size: 0.85rem; text-align: center;"></div>
+            <form id="form-login" onsubmit="handleLoginSubmit(event); return false;">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" class="form-control" required placeholder="Masukkan username">
                 </div>
-                <div style="margin-top:8px;">
-                  <input type="text" class="form-control ind-note" data-id="${ind.indikatorId}" style="padding:7px 12px; font-size:0.82rem; background:var(--white);" placeholder="Keterangan opsional (misal: halaman/surat/alasan)..." value="${escapeHtml(currentNote)}" ${isLocked ? "disabled" : ""}>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="Masukkan password">
                 </div>
-              </div>
-            `;
-          });
-        });
-      }
-
-      const filledCount = d.todaySummary ? d.todaySummary.filledCount : 0;
-      const totalCount = d.indicators ? d.indicators.length : 0;
-      const pct = totalCount > 0 ? Math.round((filledCount / totalCount) * 100) : 0;
-
-      container.innerHTML = `
-        <!-- Header Personal & Pesan Penyemangat -->
-        <div class="motivation-banner">
-          <div>
-            <p style="font-size:0.82rem; font-weight:700; color:var(--milk-brown);">Assalamu'alaikum warahmatullahi wabarakatuh,</p>
-            <h2 style="font-size:1.35rem; margin:2px 0;">${escapeHtml(d.santri.nama)}</h2>
-            <p style="font-size:0.85rem;">Kelas ${escapeHtml(d.santri.kelas)} • Pembina: <strong>${escapeHtml(d.pembinaNama || "Belum ditetapkan")}</strong></p>
-            <p style="font-size:0.86rem; font-style:italic; margin-top:8px; color:var(--cocoa-brown);">"${escapeHtml(getRandomMotivation())}"</p>
-          </div>
-          <div style="text-align:right;" class="no-print">
-            <span class="badge ${badgeClass}">${escapeHtml(statusVerif)}</span>
-          </div>
+                <button type="submit" id="btn-login-submit" class="btn" style="width: 100%;">Masuk</button>
+            </form>
         </div>
 
-        <!-- Ringkasan Harian -->
-        <div class="grid-3" style="margin-bottom:20px;">
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
-            <div>
-              <div style="font-size:0.8rem; opacity:0.8;">Indikator Terisi Hari Ini</div>
-              <div style="font-size:1.35rem; font-weight:700;">${filledCount} / ${totalCount}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--soft-green);"><i data-lucide="trending-up"></i></div>
-            <div style="flex:1;">
-              <div style="font-size:0.8rem; opacity:0.8; margin-bottom:4px;">Kelengkapan Hari Ini (${pct}%)</div>
-              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:#ece3eb;"><i data-lucide="message-heart"></i></div>
-            <div>
-              <div style="font-size:0.8rem; opacity:0.8;">Catatan Pembina Terbaru</div>
-              <div style="font-size:0.86rem; font-weight:600;">${d.latestNote ? escapeHtml(d.latestNote.isiCatatan) : "Terus istiqamah dalam kebaikan."}</div>
-            </div>
-          </div>
-        </div>
-
-        ${localDraft ? `
-          <div class="card" style="background:var(--warn-soft); border-color:#ffe69c; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <span style="font-size:0.88rem; font-weight:700; color:var(--warn-text);">Terdapat draft sementara yang belum tersinkron ke server.</span>
-            <button type="button" class="btn btn-primary btn-sm" id="sync-draft-btn">Sinkronkan Sekarang</button>
-          </div>
-        ` : ""}
-
-        <!-- Form Mutaba'ah Harian -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <div>
-              <h3>Lembar Mutaba'ah Harian</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Isi dengan jujur sebagai muhasabah diri. Tidak ada perbandingan antar santri.</p>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <label for="santri-date-picker" style="font-size:0.82rem; font-weight:700;">Tanggal:</label>
-              <input type="date" id="santri-date-picker" class="form-control" style="width:auto; padding:7px 10px;" value="${todayIso}" max="${todayIso}">
-            </div>
-          </div>
-
-          ${isLocked ? `
-            <div style="background:var(--soft-green); padding:12px 16px; border-radius:12px; margin-bottom:14px; font-size:0.88rem; font-weight:600;">
-              <i data-lucide="lock" style="width:16px; height:16px; vertical-align:middle;"></i>
-              Mutaba'ah tanggal ini telah diverifikasi oleh pembina sehingga dikunci untuk menjaga keabsahan data.
-            </div>
-          ` : ""}
-
-          <form id="santri-mutabaah-form">
-            ${checklistHtml}
-
-            ${!isLocked && d.indicators && d.indicators.length > 0 ? `
-              <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:20px;">
-                <button type="submit" id="btn-submit-mutabaah" class="btn btn-primary" style="flex:1; min-width:220px; padding:14px;">
-                  <i data-lucide="send" style="width:18px; height:18px;"></i> SIMPAN MUTABA'AH HARI INI
-                </button>
-                <button type="button" id="btn-save-draft" class="btn btn-secondary">
-                  <i data-lucide="save" style="width:18px; height:18px;"></i> Simpan Draft Sementara
-                </button>
-              </div>
-            ` : ""}
-          </form>
-        </div>
-
-        <!-- Grafik Perkembangan Pribadi -->
-        <div class="card">
-          <h3 style="margin-bottom:4px;">Grafik Konsistensi Pribadi (7 Hari Terakhir)</h3>
-          <p style="font-size:0.82rem; opacity:0.8; margin-bottom:14px;">Menampilkan persentase indikator yang Anda catat setiap hari.</p>
-          <div style="height:240px; position:relative;">
-            <canvas id="santri-weekly-chart"></canvas>
-          </div>
-        </div>
-      `;
-
-      // Render Chart.js
-      renderLineChart("santri-weekly-chart", d.weeklyTrend.labels, d.weeklyTrend.values, "Capaian Pribadi (%)");
-
-      // Event Listener Ubah Tanggal
-      document.getElementById("santri-date-picker").addEventListener("change", async (e) => {
-        const chosenDate = e.target.value;
-        if (!chosenDate) return;
-        try {
-          const r = await apiCall("getStudentDashboard", { tanggal: chosenDate });
-          showToast(`Menampilkan mutaba'ah tanggal ${chosenDate}`, "info");
-          renderSantriByDate(container, r.data, chosenDate);
-        } catch (err) {
-          showToast(err.message, "error");
-        }
-      });
-
-      // Simpan Draft Sementara (Anti-hilang saat sinyal lemah)
-      const draftBtn = document.getElementById("btn-save-draft");
-      if (draftBtn) {
-        draftBtn.addEventListener("click", () => {
-          const items = collectSantriFormItems();
-          sessionStorage.setItem(draftKey, JSON.stringify(items));
-          showToast("Draft tersimpan sementara di browser. Jangan lupa kirim saat koneksi stabil.", "info");
-        });
-      }
-
-      const syncBtn = document.getElementById("sync-draft-btn");
-      if (syncBtn) {
-        syncBtn.addEventListener("click", () => {
-          document.getElementById("santri-mutabaah-form").requestSubmit();
-        });
-      }
-
-      // Submit Mutaba'ah ke Backend (Anti double-click)
-      const form = document.getElementById("santri-mutabaah-form");
-      if (form) {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const submitBtn = document.getElementById("btn-submit-mutabaah");
-          if (submitBtn.disabled) return;
-          submitBtn.disabled = true;
-
-          const selectedDate = document.getElementById("santri-date-picker").value;
-          const items = collectSantriFormItems();
-
-          try {
-            const saveRes = await apiCall("submitMutabaah", {
-              tanggal: selectedDate,
-              items: items
-            });
-            sessionStorage.removeItem(draftKey);
-            showToast(saveRes.message || "Alhamdulillah, mutaba'ah berhasil disimpan!", "success");
-            await renderSantriDashboard(container);
-          } catch (err) {
-            sessionStorage.setItem(draftKey, JSON.stringify(items));
-            showToast("Gagal mengirim ke server: " + err.message + ". Data diamankan sebagai draft.", "error");
-            submitBtn.disabled = false;
-          }
-        });
-      }
-    }
-
-    function collectSantriFormItems() {
-      const inputs = document.querySelectorAll(".ind-input");
-      const items = [];
-      inputs.forEach(el => {
-        const id = el.getAttribute("data-id");
-        const type = el.getAttribute("data-type");
-        const noteEl = document.querySelector(`.ind-note[data-id="${id}"]`);
-        let val = "";
-        if (type === "CHECKBOX") {
-          val = el.checked ? "Ya" : "Tidak";
-        } else {
-          val = el.value;
-        }
-        items.push({
-          indikatorId: id,
-          nilai: val,
-          keterangan: noteEl ? noteEl.value.trim() : ""
-        });
-      });
-      return items;
-    }
-
-    async function renderSantriByDate(container, dataObj, dateStr) {
-      AppState.cache.santriData = dataObj;
-      const todayIso = new Date().toISOString().split("T")[0];
-      if (dateStr === todayIso) {
-        await renderSantriDashboard(container);
-        return;
-      }
-      const statusVerif = dataObj.todayHeader ? dataObj.todayHeader.statusVerifikasi : "Belum Diisi";
-      const isLocked = statusVerif === "Terverifikasi";
-      let html = `<div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3>Pengisian Tanggal: ${escapeHtml(dateStr)}</h3>
-          <button class="btn btn-secondary btn-sm" onclick="navigateTo('dashboard')">Kembali ke Hari Ini</button>
-        </div>
-        <p style="margin-bottom:12px;">Status Verifikasi: <span class="badge badge-pink">${escapeHtml(statusVerif)}</span></p>
-        <form id="past-date-form">`;
-      (dataObj.indicators || []).forEach(ind => {
-        const existing = (dataObj.todayDetails || []).find(x => x.indikatorId === ind.indikatorId);
-        const isChecked = existing && (existing.nilai === "Ya" || existing.nilai === "1");
-        html += `<div class="indicator-item ${isChecked ? "checked" : ""}">
-          <label style="display:flex; justify-content:space-between; align-items:center;">
-            <span><strong>${escapeHtml(ind.namaIndikator)}</strong></span>
-            <input type="checkbox" class="custom-checkbox ind-input" data-id="${ind.indikatorId}" data-type="CHECKBOX" ${isChecked ? "checked" : ""} ${isLocked ? "disabled" : ""}>
-          </label>
-          <input type="text" class="form-control ind-note" data-id="${ind.indikatorId}" style="margin-top:8px; padding:6px 10px; font-size:0.82rem;" value="${escapeHtml(existing ? existing.keterangan : "")}" placeholder="Keterangan..." ${isLocked ? "disabled" : ""}>
-        </div>`;
-      });
-      if (!isLocked) {
-        html += `<button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">Simpan Perubahan Tanggal ${escapeHtml(dateStr)}</button>`;
-      }
-      html += `</form></div>`;
-      container.innerHTML = html;
-      lucide.createIcons();
-
-      const pastForm = document.getElementById("past-date-form");
-      if (pastForm) {
-        pastForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const res = await apiCall("submitMutabaah", { tanggal: dateStr, items: collectSantriFormItems() });
-            showToast(res.message, "success");
-            navigateTo("dashboard");
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      }
-    }
-
-    async function renderSantriRiwayat(container) {
-      const res = await apiCall("getStudentDashboard", { includeHistory: true });
-      const d = res.data;
-      const history = d.historyList || [];
-      const notes = d.mentorNotes || [];
-
-      container.innerHTML = `
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="margin-bottom:12px;">Riwayat Pengisian Mutaba'ah</h3>
-            ${history.length === 0 ? `<p style="opacity:0.75;">Belum ada riwayat pengisian mutaba'ah.</p>` : `
-              <div class="table-responsive">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Tanggal</th>
-                      <th>Terisi</th>
-                      <th>Status Verifikasi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${history.map(h => `
-                      <tr>
-                        <td><strong>${escapeHtml(h.tanggal)}</strong></td>
-                        <td>${h.jumlahTerisi} / ${h.totalIndikator}</td>
-                        <td><span class="badge ${h.statusVerifikasi === "Terverifikasi" ? "badge-green" : (h.statusVerifikasi === "Perlu perbaikan" ? "badge-warn" : "badge-pink")}">${escapeHtml(h.statusVerifikasi)}</span></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            `}
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom:12px;">Catatan Pembinaan dari Musyrif/Musyrifah</h3>
-            ${notes.length === 0 ? `<p style="opacity:0.75;">Belum ada catatan pembinaan khusus. Tetap semangat menjaga istiqamah!</p>` : `
-              <div style="display:flex; flex-direction:column; gap:12px;">
-                ${notes.map(n => `
-                  <div style="background:var(--cream); padding:14px; border-radius:14px; border-left:4px solid var(--dusty-pink);">
-                    <div style="display:flex; justify-content:space-between; font-size:0.78rem; opacity:0.8; margin-bottom:4px;">
-                      <span><strong>${escapeHtml(n.namaPembina)}</strong></span>
-                      <span>${escapeHtml(n.tanggal)}</span>
+        <!-- Dashboard Wrapper -->
+        <div id="view-dashboard-wrapper" class="hidden" style="display: flex; width: 100%;">
+            <!-- Sidebar Desktop -->
+            <div class="sidebar">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; padding: 0.5rem;">
+                    <i class="fa-solid fa-kaaba" style="font-size: 1.5rem; color: var(--milk-chocolate);"></i>
+                    <div>
+                        <h3 style="font-size: 1rem;">Mutaba'ah</h3>
+                        <p style="font-size: 0.75rem;">Sistem Pembinaan</p>
                     </div>
-                    <p style="font-size:0.9rem;">${escapeHtml(n.isiCatatan)}</p>
-                    ${n.saran ? `<p style="font-size:0.84rem; margin-top:6px; color:var(--milk-brown);"><strong>Saran:</strong> ${escapeHtml(n.saran)}</p>` : ""}
-                  </div>
-                `).join("")}
-              </div>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    async function renderSantriProfil(container) {
-      const res = await apiCall("getStudentDashboard", {});
-      const s = res.data.santri;
-      container.innerHTML = `
-        <div class="card" style="max-width:640px;">
-          <h3 style="margin-bottom:14px;">Profil Santri & Ketentuan Privasi</h3>
-          <div class="form-group">
-            <label class="form-label">ID Internal Santri</label>
-            <input type="text" class="form-control" value="${escapeHtml(s.santriId)}" disabled>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Nama Lengkap</label>
-            <input type="text" class="form-control" value="${escapeHtml(s.nama)}" disabled>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Kelas</label>
-            <input type="text" class="form-control" value="${escapeHtml(s.kelas)}" disabled>
-          </div>
-          <div style="background:var(--soft-pink); padding:14px; border-radius:14px; font-size:0.85rem; margin-top:16px;">
-            <strong>Pemberitahuan Privasi Data Ibadah:</strong><br>
-            Catatan ibadah harian Anda bersifat pribadi untuk keperluan pembinaan karakter oleh musyrif/musyrifah serta pemantauan orang tua/wali resmi. Data tidak pernah dipublikasikan atau diperingkatkan.
-          </div>
-        </div>
-      `;
-    }
-
-    // ============================================================================
-    // 5. MODUL ORANG TUA (READ-ONLY & ISOLASI KETAT PER KELUARGA)
-    // ============================================================================
-    async function renderParentDashboard(container, selectedChildId = "") {
-      const res = await apiCall("getParentDashboard", { santriId: selectedChildId });
-      const d = res.data;
-
-      if (!d.children || d.children.length === 0) {
-        container.innerHTML = `
-          <div class="card" style="text-align:center; padding:40px;">
-            <i data-lucide="user-x" style="width:44px; height:44px; color:var(--dusty-pink); margin-bottom:10px;"></i>
-            <h3>Belum Ada Data Anak yang Terhubung</h3>
-            <p style="max-width:480px; margin:8px auto; font-size:0.9rem;">Akun orang tua Anda belum dihubungkan dengan profil santri atau menunggu validasi persetujuan pilot (Lampiran 7-1B) oleh Admin sekolah.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const activeChild = d.activeChild;
-      const childSwitcher = d.children.length > 1 ? `
-        <div class="card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-          <div>
-            <strong>Pilih Profil Anak:</strong>
-            <span style="font-size:0.82rem; opacity:0.8; display:block;">Menampilkan anak yang terhubung resmi dengan akun Anda.</span>
-          </div>
-          <select id="parent-child-select" class="form-control" style="max-width:280px;">
-            ${d.children.map(c => `<option value="${c.santriId}" ${c.santriId === activeChild.santriId ? "selected" : ""}>${escapeHtml(c.nama)} (${escapeHtml(c.kelas)})</option>`).join("")}
-          </select>
-        </div>
-      ` : "";
-
-      container.innerHTML = `
-        <div class="motivation-banner">
-          <div>
-            <p style="font-size:0.82rem; font-weight:700; color:var(--milk-brown);">Assalamu'alaikum, Bapak/Ibu ${escapeHtml(AppState.user.nama)}</p>
-            <h2 style="font-size:1.3rem;">Pemantauan Pembinaan Ibadah Ananda</h2>
-            <p style="font-size:0.85rem; margin-top:4px;">"${escapeHtml(getRandomMotivation())}"</p>
-          </div>
-          <button class="btn btn-secondary btn-sm no-print" onclick="window.print()">
-            <i data-lucide="printer" style="width:16px; height:16px;"></i> Cetak Ringkasan
-          </button>
-        </div>
-
-        ${childSwitcher}
-
-        <!-- Profil Anak -->
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
-            <div>
-              <span class="badge badge-mauve">Profil Santri Terhubung</span>
-              <h3 style="font-size:1.25rem; margin-top:6px;">${escapeHtml(activeChild.nama)}</h3>
-              <p style="font-size:0.88rem;">Kelas: <strong>${escapeHtml(activeChild.kelas)}</strong> • Pembina: <strong>${escapeHtml(activeChild.namaPembina || "-")}</strong></p>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:0.8rem; opacity:0.8;">Periode Pemantauan</div>
-              <div style="font-weight:700;">${escapeHtml(d.periodeAktif || "Pilot Pembinaan")}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ringkasan Mingguan -->
-        <div class="grid-4" style="margin-bottom:20px;">
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="calendar-check"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Hari Mengisi (7 Hari)</div>
-              <div style="font-size:1.3rem; font-weight:700;">${d.weeklySummary.daysFilled} Hari</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--soft-green);"><i data-lucide="pie-chart"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Kelengkapan Data</div>
-              <div style="font-size:1.3rem; font-weight:700;">${d.weeklySummary.avgCompletion}%</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="shield-check"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Terverifikasi Pembina</div>
-              <div style="font-size:1.3rem; font-weight:700;">${d.weeklySummary.verifiedCount} Hari</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:#ece3eb;"><i data-lucide="heart"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Status Persetujuan</div>
-              <div style="font-size:0.95rem; font-weight:700;">${escapeHtml(activeChild.statusPersetujuan)}</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Grafik Perkembangan Objektif -->
-        <div class="card">
-          <h3>Grafik Tren Pencatatan Mingguan</h3>
-          <p style="font-size:0.82rem; opacity:0.8; margin-bottom:14px;">Menampilkan konsistensi pengisian mutaba'ah harian ananda secara objektif.</p>
-          <div style="height:240px; position:relative;">
-            <canvas id="parent-trend-chart"></canvas>
-          </div>
-        </div>
-
-        <!-- Catatan Pembina -->
-        <div class="card">
-          <h3 style="margin-bottom:12px;">Catatan & Saran Pembinaan Musyrif/Musyrifah</h3>
-          ${(!d.mentorNotes || d.mentorNotes.length === 0) ? `
-            <p style="opacity:0.75; font-size:0.9rem;">Belum ada catatan baru dari pembina pada periode ini.</p>
-          ` : `
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              ${d.mentorNotes.map(n => `
-                <div style="background:var(--cream); padding:16px; border-radius:14px; border-left:4px solid var(--milk-brown);">
-                  <div style="display:flex; justify-content:space-between; font-size:0.8rem; opacity:0.8; margin-bottom:6px;">
-                    <span><strong>Pembina: ${escapeHtml(n.namaPembina)}</strong></span>
-                    <span>${escapeHtml(n.tanggal)}</span>
-                  </div>
-                  <p style="font-size:0.92rem;">${escapeHtml(n.isiCatatan)}</p>
-                  ${n.saran ? `<p style="font-size:0.86rem; margin-top:6px; color:var(--milk-brown);"><strong>Saran Pembinaan:</strong> ${escapeHtml(n.saran)}</p>` : ""}
                 </div>
-              `).join("")}
+                <ul class="nav-menu" id="desktop-menu"></ul>
+                <div style="margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--milk-beige);">
+                    <p style="font-size: 0.8rem; font-weight: 600;" id="user-display-name">-</p>
+                    <p style="font-size: 0.75rem;" id="user-display-role">-</p>
+                    <button onclick="logout()" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 0.75rem;">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                    </button>
+                </div>
             </div>
-          `}
+
+            <!-- Content Area -->
+            <div class="main-content">
+                <!-- SANTRI DASHBOARD -->
+                <div id="role-view-SANTRI" class="role-view hidden">
+                    <h1>Assalamu'alaikum, <span class="profile-name"></span></h1>
+                    <p style="margin-bottom: 1.5rem;">Mari jaga kebiasaan baikmu hari ini.</p>
+                    
+                    <div class="card" style="background: linear-gradient(135deg, var(--blush-pink), var(--cream));">
+                        <h3>Isi Mutaba'ah Hari Ini</h3>
+                        <p id="today-date-str" style="margin-bottom: 1rem; font-size: 0.85rem;"></p>
+                        <button onclick="openFormEntry()" class="btn"><i class="fa-solid fa-pen-to-square"></i> Mulai Pengisian</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>Catatan Musyrif / Musyrifah</h3>
+                        <div id="santri-mentor-notes" style="margin-top: 1rem;"><p>Belum ada catatan pembinaan.</p></div>
+                    </div>
+                </div>
+
+                <!-- ORANG TUA DASHBOARD -->
+                <div id="role-view-ORANG_TUA" class="role-view hidden">
+                    <h1>Perkembangan Mutaba'ah Anak</h1>
+                    <p style="margin-bottom: 1.5rem;">Pantau kebiasaan ibadah dan catatan pembimbing secara berkala.</p>
+                    
+                    <div class="card">
+                        <label style="font-weight: 600; margin-bottom: 0.5rem; display: block;">Pilih Santri (Anak):</label>
+                        <select id="parent-child-selector" class="form-control" onchange="loadParentChildData(this.value)">
+                            <option value="">-- Pilih Anak --</option>
+                        </select>
+                    </div>
+
+                    <div id="parent-child-details"></div>
+                </div>
+
+                <!-- PEMBINA DASHBOARD -->
+                <div id="role-view-PEMBINA" class="role-view hidden">
+                    <h1>Dashboard Pembinaan Musyrif/ah</h1>
+                    <p style="margin-bottom: 1.5rem;">Daftar santri binaan dan peninjauan mutaba'ah harian.</p>
+
+                    <div class="card">
+                        <h3>Daftar Santri Binaan</h3>
+                        <div id="pembina-student-list" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+
+                <!-- ADMIN DASHBOARD -->
+                <div id="role-view-ADMIN" class="role-view hidden">
+                    <h1>Panel Administrasi</h1>
+                    <p style="margin-bottom: 1.5rem;">Pengelolaan data pengguna, indikator, dan relasi pembinaan.</p>
+
+                    <div class="card">
+                        <h3>Pengaturan Indikator Mutaba'ah</h3>
+                        <button onclick="loadAdminIndicators()" class="btn btn-sm btn-secondary" style="margin-top: 0.5rem;">Muat Indikator</button>
+                        <div id="admin-indicator-list" style="margin-top: 1rem;"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-      `;
+    </div>
 
-      renderLineChart("parent-trend-chart", d.weeklyTrend.labels, d.weeklyTrend.values, "Persentase Kelengkapan (%)");
+    <!-- Mobile Navigation Bottom Bar -->
+    <div class="mobile-nav hidden" id="mobile-menu"></div>
 
-      const childSelect = document.getElementById("parent-child-select");
-      if (childSelect) {
-        childSelect.addEventListener("change", (e) => {
-          renderParentDashboard(container, e.target.value);
-        });
-      }
-    }
-
-    function renderParentGuide(container) {
-      const steps = [
-        { title: "1. Cara Masuk (Login)", desc: "Gunakan username dan kata sandi resmi yang diberikan oleh Admin SMA IT Al-Ishlah Gorontalo setelah persetujuan Lampiran 7-1B divalidasi." },
-        { title: "2. Memilih Profil Anak", desc: "Apabila Bapak/Ibu memiliki lebih dari satu putra/putri di sekolah ini, gunakan pilihan dropdown di bagian atas halaman untuk berpindah profil anak." },
-        { title: "3. Membaca Ringkasan Mingguan", desc: "Kartu ringkasan menampilkan jumlah hari ananda mengisi catatan ibadah serta persentase kelengkapan indikator tanpa menghakimi atau membandingkan dengan santri lain." },
-        { title: "4. Memahami Grafik Perkembangan", desc: "Grafik menunjukkan pola konsistensi pengisian dari hari ke hari. Naik-turunnya grafik adalah hal wajar dalam proses pembiasaan ibadah." },
-        { title: "5. Membaca Catatan Pembina", desc: "Musyrif atau Musyrifah menuliskan apresiasi dan saran pembinaan yang positif untuk didiskusikan bersama ananda di rumah dengan penuh kasih sayang." },
-        { title: "6. Menghubungi Admin Sekolah", desc: "Jika mengalami kendala akun atau perubahan data keluarga, silakan hubungi bagian Tata Usaha / Admin Mutaba'ah SMA IT Al-Ishlah Gorontalo." }
-      ];
-
-      container.innerHTML = `
-        <div class="card">
-          <h2>Panduan Penggunaan Dashboard Orang Tua</h2>
-          <p style="font-size:0.9rem; opacity:0.85; margin-bottom:18px;">Panduan singkat dan ramah untuk mendampingi pembiasaan ibadah ananda dari rumah.</p>
-          <div class="grid-2">
-            ${steps.map(st => `
-              <div style="background:var(--cream); padding:18px; border-radius:16px; border:1px solid var(--soft-pink);">
-                <h4 style="color:var(--milk-brown); margin-bottom:6px;">${st.title}</h4>
-                <p style="font-size:0.88rem;">${st.desc}</p>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    // ============================================================================
-    // 6. MODUL MUSYRIF / MUSYRIFAH (PEMBINA)
-    // ============================================================================
-    async function renderMentorDashboard(container, subTab = "overview") {
-      const res = await apiCall("getMentorDashboard", {});
-      const d = res.data;
-      AppState.cache.mentorData = d;
-
-      const binaanList = d.binaanList || [];
-      const pendingList = d.pendingVerifications || [];
-
-      let tableRows = "";
-      const displayList = subTab === "verifikasi" ? pendingList : binaanList;
-
-      if (displayList.length === 0) {
-        tableRows = `<tr><td colspan="6" style="text-align:center; padding:24px; opacity:0.75;">Tidak ada data untuk ditampilkan pada kategori ini.</td></tr>`;
-      } else {
-        tableRows = displayList.map((item, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(item.nama)}</strong></td>
-            <td>${escapeHtml(item.kelas)}</td>
-            <td>${escapeHtml(item.tanggalTerakhir || "Belum ada")}</td>
-            <td>
-              <span class="badge ${item.statusVerifikasi === "Terverifikasi" ? "badge-green" : (item.statusVerifikasi === "Perlu perbaikan" ? "badge-warn" : "badge-pink")}">
-                ${escapeHtml(item.statusVerifikasi || "Belum Diisi")}
-              </span>
-            </td>
-            <td>
-              <button class="btn btn-primary btn-sm btn-detail-santri" data-santri="${item.santriId}">
-                <i data-lucide="eye" style="width:14px; height:14px;"></i> Detail & Verifikasi
-              </button>
-            </td>
-          </tr>
-        `).join("");
-      }
-
-      container.innerHTML = `
-        <div class="motivation-banner">
-          <div>
-            <p style="font-size:0.82rem; font-weight:700; color:var(--milk-brown);">Dashboard Pembinaan Musyrif / Musyrifah</p>
-            <h2 style="font-size:1.3rem;">Assalamu'alaikum, Ustadz/Ustadzah ${escapeHtml(AppState.user.nama)}</h2>
-            <p style="font-size:0.84rem;">Prinsip Pembinaan: Membina dengan kelembutan, memotivasi dengan keteladanan.</p>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom:20px;">
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="users"></i></div>
-            <div>
-              <div style="font-size:0.8rem; opacity:0.8;">Santri Binaan Resmi</div>
-              <div style="font-size:1.35rem; font-weight:700;">${binaanList.length} Santri</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--warn-soft);"><i data-lucide="clock"></i></div>
-            <div>
-              <div style="font-size:0.8rem; opacity:0.8;">Menunggu Verifikasi</div>
-              <div style="font-size:1.35rem; font-weight:700;">${pendingList.length} Laporan</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--soft-green);"><i data-lucide="check-circle"></i></div>
-            <div>
-              <div style="font-size:0.8rem; opacity:0.8;">Terverifikasi Minggu Ini</div>
-              <div style="font-size:1.35rem; font-weight:700;">${d.verifiedThisWeek || 0} Laporan</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <h3>${subTab === "verifikasi" ? "Daftar Mutaba'ah Menunggu Verifikasi" : "Daftar Santri Binaan"}</h3>
-            <input type="text" id="mentor-search-santri" class="form-control" style="max-width:260px; padding:8px 12px;" placeholder="Cari nama santri...">
-          </div>
-          <div class="table-responsive">
-            <table id="mentor-binaan-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Nama Santri</th>
-                  <th>Kelas</th>
-                  <th>Pengisian Terakhir</th>
-                  <th>Status Verifikasi</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>${tableRows}</tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      // Filter pencarian cepat
-      document.getElementById("mentor-search-santri").addEventListener("input", (e) => {
-        const q = e.target.value.toLowerCase();
-        document.querySelectorAll("#mentor-binaan-table tbody tr").forEach(tr => {
-          tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none";
-        });
-      });
-
-      // Buka modal detail santri & verifikasi
-      document.querySelectorAll(".btn-detail-santri").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const santriId = btn.getAttribute("data-santri");
-          openMentorStudentDetailModal(santriId);
-        });
-      });
-    }
-
-    async function openMentorStudentDetailModal(santriId) {
-      try {
-        const res = await apiCall("getMentorStudentDetail", { santriId });
-        const d = res.data;
-        const submissions = d.submissions || [];
-
-        let subHtml = "";
-        if (submissions.length === 0) {
-          subHtml = `<p style="opacity:0.75; margin:12px 0;">Santri ini belum memiliki catatan mutaba'ah.</p>`;
-        } else {
-          subHtml = submissions.map(sub => `
-            <div style="background:var(--cream); padding:14px; border-radius:14px; margin-bottom:12px; border:1px solid var(--soft-pink);">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                <strong>Tanggal: ${escapeHtml(sub.tanggal)}</strong>
-                <span class="badge ${sub.statusVerifikasi === "Terverifikasi" ? "badge-green" : (sub.statusVerifikasi === "Perlu perbaikan" ? "badge-warn" : "badge-pink")}">
-                  ${escapeHtml(sub.statusVerifikasi)}
-                </span>
-              </div>
-              <ul style="padding-left:18px; font-size:0.85rem; margin-bottom:10px;">
-                ${(sub.details || []).map(det => `
-                  <li><strong>${escapeHtml(det.namaIndikator)}:</strong> ${escapeHtml(det.nilai)} ${det.keterangan ? `<em>(${escapeHtml(det.keterangan)})</em>` : ""}</li>
-                `).join("")}
-              </ul>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px dashed var(--dusty-pink); padding-top:10px;">
-                <select class="form-control verif-status-select" data-mutabaah="${sub.mutabaahId}" style="max-width:190px; padding:6px 10px; font-size:0.82rem;">
-                  <option value="Menunggu verifikasi" ${sub.statusVerifikasi === "Menunggu verifikasi" ? "selected" : ""}>Menunggu verifikasi</option>
-                  <option value="Terverifikasi" ${sub.statusVerifikasi === "Terverifikasi" ? "selected" : ""}>Terverifikasi</option>
-                  <option value="Perlu perbaikan" ${sub.statusVerifikasi === "Perlu perbaikan" ? "selected" : ""}>Perlu perbaikan</option>
-                </select>
-                <input type="text" class="form-control verif-note-input" data-mutabaah="${sub.mutabaahId}" style="flex:1; min-width:180px; padding:6px 10px; font-size:0.82rem;" placeholder="Catatan verifikasi (positif & santun)..." value="${escapeHtml(sub.catatanVerifikasi || "")}">
-                <button type="button" class="btn btn-primary btn-sm btn-save-verif" data-mutabaah="${sub.mutabaahId}">Simpan Verifikasi</button>
-              </div>
-            </div>
-          `).join("");
-        }
-
-        const modalHtml = `
-          <div>
-            <div style="background:var(--soft-pink); padding:14px; border-radius:14px; margin-bottom:14px;">
-              <h4 style="font-size:1.05rem;">${escapeHtml(d.santri.nama)}</h4>
-              <p style="font-size:0.85rem;">Kelas: ${escapeHtml(d.santri.kelas)} • ID: ${escapeHtml(d.santri.santriId)}</p>
-            </div>
-
-            <h4 style="margin-bottom:8px;">Riwayat Pengisian & Verifikasi</h4>
-            ${subHtml}
-
-            <hr style="border:none; border-top:1px solid var(--soft-pink); margin:16px 0;">
-            <h4 style="margin-bottom:8px;">Kirim Catatan Pembinaan & Penyemangat</h4>
-            <form id="mentor-add-note-form">
-              <div class="form-group">
-                <label class="form-label">Isi Catatan Pembinaan (Gunakan bahasa positif & membangun)</label>
-                <textarea id="mentor-note-text" class="form-control" rows="2" required placeholder="Contoh: Terus pertahankan kebiasaan baik yang sudah dibangun. Mari tingkatkan konsistensi secara bertahap."></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Saran Pembinaan (Opsional)</label>
-                <input type="text" id="mentor-note-advice" class="form-control" placeholder="Contoh: Jadwalkan tilawah 15 menit setelah Subuh.">
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm">Kirim Catatan Pembinaan</button>
-            </form>
-          </div>
-        `;
-
-        openModal(`Detail Pembinaan: ${d.santri.nama}`, modalHtml);
-
-        // Event Simpan Verifikasi
-        document.querySelectorAll(".btn-save-verif").forEach(btn => {
-          btn.addEventListener("click", async () => {
-            const mutabaahId = btn.getAttribute("data-mutabaah");
-            const status = document.querySelector(`.verif-status-select[data-mutabaah="${mutabaahId}"]`).value;
-            const catatan = document.querySelector(`.verif-note-input[data-mutabaah="${mutabaahId}"]`).value.trim();
-
-            try {
-              const vRes = await apiCall("verifyMutabaah", { mutabaahId, status, catatan });
-              showToast(vRes.message, "success");
-              openMentorStudentDetailModal(santriId);
-            } catch (err) {
-              showToast(err.message, "error");
-            }
-          });
-        });
-
-        // Event Kirim Catatan Pembinaan
-        document.getElementById("mentor-add-note-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const isiCatatan = document.getElementById("mentor-note-text").value.trim();
-          const saran = document.getElementById("mentor-note-advice").value.trim();
-          try {
-            const nRes = await apiCall("addMentorNote", { santriId, isiCatatan, saran });
-            showToast(nRes.message, "success");
-            document.getElementById("mentor-note-text").value = "";
-            document.getElementById("mentor-note-advice").value = "";
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      } catch (err) {
-        showToast(err.message, "error");
-      }
-    }
-
-    async function renderMentorRekap(container) {
-      const res = await apiCall("getWeeklyReport", {});
-      const rows = res.data.rows || [];
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <div>
-              <h3>Rekap Pembinaan Mingguan & Bulanan</h3>
-              <p style="font-size:0.84rem; opacity:0.8;">Data objektif aktivitas binaan Anda (tanpa sistem peringkat).</p>
-            </div>
-            <button class="btn btn-secondary btn-sm no-print" onclick="window.print()">
-              <i data-lucide="download" style="width:15px; height:15px;"></i> Unduh Laporan PDF
-            </button>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nama Santri</th>
-                  <th>Kelas</th>
-                  <th>Hari Mengisi (7 Hari)</th>
-                  <th>Rata-rata Kelengkapan</th>
-                  <th>Terverifikasi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.length === 0 ? `<tr><td colspan="5" style="text-align:center;">Belum ada data rekap.</td></tr>` : rows.map(r => `
-                  <tr>
-                    <td><strong>${escapeHtml(r.nama)}</strong></td>
-                    <td>${escapeHtml(r.kelas)}</td>
-                    <td>${r.hariMengisi} hari</td>
-                    <td>${r.rataKelengkapan}%</td>
-                    <td>${r.terverifikasi} laporan</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    // ============================================================================
-    // 7. MODUL ADMINISTRATOR (MANAJEMEN TERPUSAT & AUDIT LOG)
-    // ============================================================================
-    async function renderAdminDashboard(container) {
-      const res = await apiCall("getAdminDashboard", {});
-      const s = res.data.stats;
-      const chartData = res.data.monthlyChart || { labels: [], values: [] };
-
-      container.innerHTML = `
-        <div class="grid-4" style="margin-bottom:20px;">
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="graduation-cap"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Santri Terdaftar</div>
-              <div style="font-size:1.35rem; font-weight:700;">${s.totalSantri}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:#ece3eb;"><i data-lucide="users"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Orang Tua Terdaftar</div>
-              <div style="font-size:1.35rem; font-weight:700;">${s.totalOrangTua}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--soft-green);"><i data-lucide="user-check"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Musyrif / Musyrifah</div>
-              <div style="font-size:1.35rem; font-weight:700;">${s.totalPembina}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon"><i data-lucide="file-check-2"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Mutaba'ah Masuk</div>
-              <div style="font-size:1.35rem; font-weight:700;">${s.totalMutabaah}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom:20px;">
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--warn-soft);"><i data-lucide="hourglass"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Menunggu Verifikasi</div>
-              <div style="font-size:1.3rem; font-weight:700;">${s.menungguVerifikasi}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--soft-green);"><i data-lucide="check-circle"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Akun Aktif</div>
-              <div style="font-size:1.3rem; font-weight:700;">${s.akunAktif}</div>
-            </div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon" style="background:var(--danger-soft);"><i data-lucide="user-minus"></i></div>
-            <div>
-              <div style="font-size:0.78rem; opacity:0.8;">Akun Belum Aktif (Menunggu Pilot)</div>
-              <div style="font-size:1.3rem; font-weight:700;">${s.akunBelumAktif}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Aktivitas Pencatatan Mutaba'ah Keseluruhan</h3>
-          <p style="font-size:0.83rem; opacity:0.8; margin-bottom:14px;">Jumlah laporan mutaba'ah harian yang masuk per tanggal.</p>
-          <div style="height:250px; position:relative;">
-            <canvas id="admin-overview-chart"></canvas>
-          </div>
-        </div>
-      `;
-
-      renderLineChart("admin-overview-chart", chartData.labels, chartData.values, "Laporan Masuk");
-    }
-
-    async function renderAdminSantri(container) {
-      const res = await apiCall("manageStudents", { subAction: "LIST" });
-      const list = res.data.students || [];
-
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <div>
-              <h3>Manajemen Data Santri</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Kelola identitas santri & status persetujuan orang tua (Lampiran 7-1B).</p>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btn-add-santri">
-              <i data-lucide="plus" style="width:16px; height:16px;"></i> Tambah Santri Baru
-            </button>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <input type="text" id="admin-search-santri" class="form-control" style="max-width:260px; padding:8px 12px;" placeholder="Cari nama atau ID santri...">
-            <select id="admin-filter-kelas" class="form-control" style="max-width:180px; padding:8px 12px;">
-              <option value="">Semua Kelas</option>
-              <option value="X">Kelas X</option>
-              <option value="XI">Kelas XI (Pilot)</option>
-              <option value="XII">Kelas XII</option>
-            </select>
-          </div>
-
-          <div class="table-responsive">
-            <table id="admin-santri-table">
-              <thead>
-                <tr>
-                  <th>ID Internal</th>
-                  <th>Nama Santri</th>
-                  <th>Kelas</th>
-                  <th>Jenis Kelamin</th>
-                  <th>Persetujuan Pilot</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${list.map(s => `
-                  <tr data-kelas="${escapeHtml(s.kelas)}">
-                    <td><code>${escapeHtml(s.santriId)}</code></td>
-                    <td><strong>${escapeHtml(s.nama)}</strong></td>
-                    <td>${escapeHtml(s.kelas)}</td>
-                    <td>${escapeHtml(s.jenisKelamin)}</td>
-                    <td>
-                      <span class="badge ${s.statusPersetujuan === "Disetujui" ? "badge-green" : (s.statusPersetujuan === "Tidak disetujui" ? "badge-danger" : "badge-warn")}">
-                        ${escapeHtml(s.statusPersetujuan)}
-                      </span>
-                    </td>
-                    <td><span class="badge ${s.aktif ? "badge-green" : "badge-pink"}">${s.aktif ? "Aktif" : "Nonaktif"}</span></td>
-                    <td>
-                      <button class="btn btn-secondary btn-sm btn-edit-santri" data-json='${escapeHtml(JSON.stringify(s))}'>Edit</button>
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      const filterFn = () => {
-        const q = document.getElementById("admin-search-santri").value.toLowerCase();
-        const kls = document.getElementById("admin-filter-kelas").value;
-        document.querySelectorAll("#admin-santri-table tbody tr").forEach(tr => {
-          const matchText = tr.textContent.toLowerCase().includes(q);
-          const matchKelas = !kls || tr.getAttribute("data-kelas").startsWith(kls);
-          tr.style.display = (matchText && matchKelas) ? "" : "none";
-        });
-      };
-      document.getElementById("admin-search-santri").addEventListener("input", filterFn);
-      document.getElementById("admin-filter-kelas").addEventListener("change", filterFn);
-
-      document.getElementById("btn-add-santri").addEventListener("click", () => openSantriFormModal(null, container));
-      document.querySelectorAll(".btn-edit-santri").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const obj = JSON.parse(btn.getAttribute("data-json"));
-          openSantriFormModal(obj, container);
-        });
-      });
-    }
-
-    function openSantriFormModal(santriObj, container) {
-      const isEdit = !!santriObj;
-      openModal(isEdit ? "Edit Data Santri" : "Tambah Santri Baru", `
-        <form id="modal-santri-form">
-          <div class="form-group">
-            <label class="form-label">Nama Lengkap Santri</label>
-            <input type="text" id="f-santri-nama" class="form-control" required value="${escapeHtml(santriObj ? santriObj.nama : "")}">
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Kelas (Contoh: XI IPA 1)</label>
-              <input type="text" id="f-santri-kelas" class="form-control" required value="${escapeHtml(santriObj ? santriObj.kelas : "")}">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Jenis Kelamin</label>
-              <select id="f-santri-jk" class="form-control">
-                <option value="L" ${santriObj && santriObj.jenisKelamin === "L" ? "selected" : ""}>Laki-laki (Putra)</option>
-                <option value="P" ${santriObj && santriObj.jenisKelamin === "P" ? "selected" : ""}>Perempuan (Putri)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Status Persetujuan Orang Tua (Lampiran 7-1B)</label>
-              <select id="f-santri-consent" class="form-control">
-                <option value="Belum diberikan" ${santriObj && santriObj.statusPersetujuan === "Belum diberikan" ? "selected" : ""}>Belum diberikan</option>
-                <option value="Disetujui" ${santriObj && santriObj.statusPersetujuan === "Disetujui" ? "selected" : ""}>Disetujui</option>
-                <option value="Tidak disetujui" ${santriObj && santriObj.statusPersetujuan === "Tidak disetujui" ? "selected" : ""}>Tidak disetujui</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Status Kepesertaan</label>
-              <select id="f-santri-aktif" class="form-control">
-                <option value="true" ${!santriObj || santriObj.aktif ? "selected" : ""}>Aktif</option>
-                <option value="false" ${santriObj && !santriObj.aktif ? "selected" : ""}>Nonaktif</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Catatan Validasi Admin (Opsional)</label>
-            <input type="text" id="f-santri-catatan" class="form-control" value="${escapeHtml(santriObj ? santriObj.catatanValidasi : "")}">
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Data Santri</button>
-        </form>
-      `);
-
-      document.getElementById("modal-santri-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        try {
-          const res = await apiCall("manageStudents", {
-            subAction: isEdit ? "UPDATE" : "CREATE",
-            santriId: santriObj ? santriObj.santriId : "",
-            nama: document.getElementById("f-santri-nama").value.trim(),
-            kelas: document.getElementById("f-santri-kelas").value.trim(),
-            jenisKelamin: document.getElementById("f-santri-jk").value,
-            statusPersetujuan: document.getElementById("f-santri-consent").value,
-            aktif: document.getElementById("f-santri-aktif").value === "true",
-            catatanValidasi: document.getElementById("f-santri-catatan").value.trim()
-          });
-          closeModal();
-          showToast(res.message, "success");
-          renderAdminSantri(container);
-        } catch (err) {
-          showToast(err.message, "error");
-        }
-      });
-    }
-
-    async function renderAdminOrangTua(container) {
-      const res = await apiCall("manageParents", { subAction: "LIST" });
-      const parents = res.data.parents || [];
-      const relations = res.data.relations || [];
-      const students = res.data.students || [];
-
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <div>
-              <h3>Manajemen Orang Tua & Relasi Keluarga</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Hubungkan akun orang tua dengan ID internal santri setelah validasi manual.</p>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-secondary btn-sm" id="btn-link-family">+ Hubungkan Orang Tua & Anak</button>
-              <button class="btn btn-primary btn-sm" id="btn-add-parent">+ Tambah Orang Tua</button>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Orang Tua</th>
-                  <th>Nama Orang Tua</th>
-                  <th>Hubungan</th>
-                  <th>Anak Terhubung (ID Internal)</th>
-                  <th>Status Validasi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${parents.map(p => {
-                  const childRels = relations.filter(r => r.orangTuaId === p.orangTuaId);
-                  const childNames = childRels.map(r => {
-                    const st = students.find(x => x.santriId === r.santriId);
-                    return `${st ? st.nama : r.santriId} (${r.statusValidasi})`;
-                  }).join(", ") || "Belum terhubung";
-                  return `
-                    <tr>
-                      <td><code>${escapeHtml(p.orangTuaId)}</code></td>
-                      <td><strong>${escapeHtml(p.nama)}</strong></td>
-                      <td>${escapeHtml(p.hubungan)}</td>
-                      <td>${escapeHtml(childNames)}</td>
-                      <td><span class="badge ${p.statusValidasi === "Tervalidasi" ? "badge-green" : "badge-warn"}">${escapeHtml(p.statusValidasi)}</span></td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btn-add-parent").addEventListener("click", () => {
-        openModal("Tambah Data Orang Tua / Wali", `
-          <form id="modal-parent-form">
-            <div class="form-group">
-              <label class="form-label">Nama Orang Tua / Wali</label>
-              <input type="text" id="f-ot-nama" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Hubungan Keluarga</label>
-              <select id="f-ot-hub" class="form-control">
-                <option value="Ayah">Ayah</option>
-                <option value="Ibu">Ibu</option>
-                <option value="Wali">Wali</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Status Validasi Identitas</label>
-              <select id="f-ot-val" class="form-control">
-                <option value="Tervalidasi">Tervalidasi</option>
-                <option value="Perlu Validasi Admin">Perlu Validasi Admin</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Data Orang Tua</button>
-          </form>
-        `);
-        document.getElementById("modal-parent-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const r = await apiCall("manageParents", {
-              subAction: "CREATE_PARENT",
-              nama: document.getElementById("f-ot-nama").value.trim(),
-              hubungan: document.getElementById("f-ot-hub").value,
-              statusValidasi: document.getElementById("f-ot-val").value
-            });
-            closeModal();
-            showToast(r.message, "success");
-            renderAdminOrangTua(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-
-      document.getElementById("btn-link-family").addEventListener("click", () => {
-        openModal("Hubungkan Orang Tua dengan Santri", `
-          <form id="modal-link-form">
-            <div class="form-group">
-              <label class="form-label">Pilih Orang Tua</label>
-              <select id="f-link-ot" class="form-control" required>
-                ${parents.map(p => `<option value="${p.orangTuaId}">${escapeHtml(p.nama)} (${p.orangTuaId})</option>`).join("")}
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Pilih Santri (Berdasarkan ID Internal)</label>
-              <select id="f-link-santri" class="form-control" required>
-                ${students.map(s => `<option value="${s.santriId}">${escapeHtml(s.nama)} - ${escapeHtml(s.kelas)} (${s.santriId})</option>`).join("")}
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Status Validasi Relasi</label>
-              <select id="f-link-status" class="form-control">
-                <option value="Tervalidasi">Tervalidasi</option>
-                <option value="Menunggu Validasi">Menunggu Validasi</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Relasi Keluarga</button>
-          </form>
-        `);
-        document.getElementById("modal-link-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const r = await apiCall("manageParents", {
-              subAction: "LINK_CHILD",
-              orangTuaId: document.getElementById("f-link-ot").value,
-              santriId: document.getElementById("f-link-santri").value,
-              statusValidasi: document.getElementById("f-link-status").value
-            });
-            closeModal();
-            showToast(r.message, "success");
-            renderAdminOrangTua(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-    }
-
-    async function renderAdminPembina(container) {
-      const res = await apiCall("manageMentors", { subAction: "LIST" });
-      const mentors = res.data.mentors || [];
-      const assignments = res.data.assignments || [];
-      const students = res.data.students || [];
-
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <div>
-              <h3>Manajemen Musyrif/Musyrifah & Kelompok Binaan</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Tetapkan santri binaan resmi untuk setiap pembina.</p>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btn-assign-binaan">+ Tugaskan Santri Binaan</button>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Pembina</th>
-                  <th>Nama Musyrif / Musyrifah</th>
-                  <th>Kategori</th>
-                  <th>Jumlah Binaan</th>
-                  <th>Daftar Santri Binaan</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${mentors.map(m => {
-                  const myAssign = assignments.filter(a => a.pembinaId === m.pembinaId && a.aktif);
-                  const names = myAssign.map(a => {
-                    const st = students.find(x => x.santriId === a.santriId);
-                    return st ? `${st.nama} (${st.kelas})` : a.santriId;
-                  }).join(", ") || "Belum ada binaan";
-                  return `
-                    <tr>
-                      <td><code>${escapeHtml(m.pembinaId)}</code></td>
-                      <td><strong>${escapeHtml(m.nama)}</strong></td>
-                      <td>${escapeHtml(m.kategori)}</td>
-                      <td><span class="badge badge-pink">${myAssign.length} Santri</span></td>
-                      <td style="font-size:0.84rem;">${escapeHtml(names)}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("btn-assign-binaan").addEventListener("click", () => {
-        openModal("Penugasan Kelompok Binaan", `
-          <form id="modal-assign-form">
-            <div class="form-group">
-              <label class="form-label">Pilih Musyrif / Musyrifah</label>
-              <select id="f-as-pembina" class="form-control" required>
-                ${mentors.map(m => `<option value="${m.pembinaId}">${escapeHtml(m.nama)} (${m.kategori})</option>`).join("")}
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Pilih Santri</label>
-              <select id="f-as-santri" class="form-control" required>
-                ${students.map(s => `<option value="${s.santriId}">${escapeHtml(s.nama)} - ${escapeHtml(s.kelas)}</option>`).join("")}
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Penugasan Binaan</button>
-          </form>
-        `);
-        document.getElementById("modal-assign-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const r = await apiCall("manageMentors", {
-              subAction: "ASSIGN",
-              pembinaId: document.getElementById("f-as-pembina").value,
-              santriId: document.getElementById("f-as-santri").value
-            });
-            closeModal();
-            showToast(r.message, "success");
-            renderAdminPembina(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-    }
-
-    async function renderAdminAkun(container) {
-      const res = await apiCall("manageUsers", { subAction: "LIST" });
-      const users = res.data.users || [];
-
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <div>
-              <h3>Manajemen Akun & Aktivasi Pilot</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Akun orang tua/santri pilot hanya dapat diaktifkan setelah validasi persetujuan Lampiran 7-1B.</p>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btn-create-user">+ Buat Akun Pengguna</button>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Username</th>
-                  <th>Nama Pengguna</th>
-                  <th>Role</th>
-                  <th>Ref ID</th>
-                  <th>Status Akun</th>
-                  <th>Aksi Keamanan</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${users.map(u => `
-                  <tr>
-                    <td><strong>${escapeHtml(u.username)}</strong></td>
-                    <td>${escapeHtml(u.nama)}</td>
-                    <td><span class="badge badge-mauve">${escapeHtml(u.roles.join(", "))}</span></td>
-                    <td><code>${escapeHtml(u.refId || "-")}</code></td>
-                    <td><span class="badge ${u.aktif ? "badge-green" : "badge-warn"}">${u.aktif ? "Aktif" : "Belum Aktif"}</span></td>
-                    <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                      <button class="btn btn-secondary btn-sm btn-toggle-user" data-userid="${u.userId}" data-aktif="${!u.aktif}">
-                        ${u.aktif ? "Nonaktifkan" : "Aktifkan"}
-                      </button>
-                      <button class="btn btn-outline btn-sm btn-reset-pass" data-userid="${u.userId}" data-username="${escapeHtml(u.username)}">
-                        Reset Sandi
-                      </button>
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      document.querySelectorAll(".btn-toggle-user").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const userId = btn.getAttribute("data-userid");
-          const aktif = btn.getAttribute("data-aktif") === "true";
-          try {
-            const r = await apiCall("manageUsers", { subAction: "TOGGLE_STATUS", userId, aktif });
-            showToast(r.message, "success");
-            renderAdminAkun(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-
-      document.querySelectorAll(".btn-reset-pass").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const userId = btn.getAttribute("data-userid");
-          const username = btn.getAttribute("data-username");
-          openModal(`Reset Kata Sandi: ${username}`, `
-            <form id="modal-reset-pass-form">
-              <div class="form-group">
-                <label class="form-label">Kata Sandi Baru (Minimal 8 karakter)</label>
-                <input type="text" id="f-new-pass" class="form-control" minlength="8" required placeholder="Masukkan sandi sementara baru">
-              </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Kata Sandi Baru</button>
-            </form>
-          `);
-          document.getElementById("modal-reset-pass-form").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            try {
-              const r = await apiCall("manageUsers", {
-                subAction: "RESET_PASSWORD",
-                userId,
-                newPassword: document.getElementById("f-new-pass").value
-              });
-              closeModal();
-              showToast(r.message, "success");
-            } catch (err) {
-              showToast(err.message, "error");
-            }
-          });
-        });
-      });
-
-      document.getElementById("btn-create-user").addEventListener("click", () => {
-        openModal("Buat Akun Pengguna Baru", `
-          <form id="modal-new-user-form">
-            <div class="form-group">
-              <label class="form-label">Username Login</label>
-              <input type="text" id="nu-username" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Nama Tampilan</label>
-              <input type="text" id="nu-nama" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Peran (Role)</label>
-              <select id="nu-role" class="form-control">
-                <option value="SANTRI">SANTRI</option>
-                <option value="ORANG_TUA">ORANG_TUA</option>
-                <option value="MUSYRIF">MUSYRIF</option>
-                <option value="ADMIN,MUSYRIF">ADMIN & MUSYRIF</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">ID Referensi Internal (Contoh: STR-001 / OT-001 / PMB-001)</label>
-              <input type="text" id="nu-refid" class="form-control" placeholder="Wajib diisi untuk Santri, Orang Tua, & Pembina">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Kata Sandi Awal (Min. 8 karakter)</label>
-              <input type="text" id="nu-pass" class="form-control" minlength="8" required>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Buat Akun</button>
-          </form>
-        `);
-        document.getElementById("modal-new-user-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const r = await apiCall("manageUsers", {
-              subAction: "CREATE",
-              username: document.getElementById("nu-username").value.trim(),
-              nama: document.getElementById("nu-nama").value.trim(),
-              roles: document.getElementById("nu-role").value,
-              refId: document.getElementById("nu-refid").value.trim(),
-              password: document.getElementById("nu-pass").value
-            });
-            closeModal();
-            showToast(r.message, "success");
-            renderAdminAkun(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-    }
-
-    async function renderAdminIndikator(container) {
-      const res = await apiCall("manageIndicators", { subAction: "LIST" });
-      const list = res.data.indicators || [];
-
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <div>
-              <h3>Pengaturan Indikator Mutaba'ah</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Indikator ditetapkan bersama pembina/guru PAI. Menonaktifkan indikator tidak menghapus data historis.</p>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btn-add-indikator">+ Tambah Indikator</button>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Kategori</th>
-                  <th>Nama Indikator</th>
-                  <th>Tipe Jawaban</th>
-                  <th>Periode</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${list.map(ind => `
-                  <tr>
-                    <td><span class="badge badge-pink">${escapeHtml(ind.kategori)}</span></td>
-                    <td>
-                      <strong>${escapeHtml(ind.namaIndikator)}</strong>
-                      <div style="font-size:0.78rem; opacity:0.8;">${escapeHtml(ind.deskripsi || "")}</div>
-                    </td>
-                    <td>${escapeHtml(ind.tipeJawaban)}</td>
-                    <td>${escapeHtml(ind.periodeBerlaku || "Semua")}</td>
-                    <td><span class="badge ${ind.aktif ? "badge-green" : "badge-warn"}">${ind.aktif ? "Aktif" : "Nonaktif"}</span></td>
-                    <td>
-                      <button class="btn btn-secondary btn-sm btn-toggle-ind" data-id="${ind.indikatorId}" data-aktif="${!ind.aktif}">
-                        ${ind.aktif ? "Nonaktifkan" : "Aktifkan"}
-                      </button>
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-
-      document.querySelectorAll(".btn-toggle-ind").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          try {
-            const r = await apiCall("manageIndicators", {
-              subAction: "TOGGLE",
-              indikatorId: btn.getAttribute("data-id"),
-              aktif: btn.getAttribute("data-aktif") === "true"
-            });
-            showToast(r.message, "success");
-            renderAdminIndikator(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-
-      document.getElementById("btn-add-indikator").addEventListener("click", () => {
-        openModal("Tambah Indikator Mutaba'ah", `
-          <form id="modal-ind-form">
-            <div class="form-group">
-              <label class="form-label">Kategori Pembiasaan</label>
-              <select id="ind-kat" class="form-control">
-                <option value="Ibadah Wajib">Ibadah Wajib</option>
-                <option value="Ibadah Sunnah">Ibadah Sunnah</option>
-                <option value="Al-Qur'an">Al-Qur'an</option>
-                <option value="Dzikir dan Doa">Dzikir dan Doa</option>
-                <option value="Adab dan Akhlak">Adab dan Akhlak</option>
-                <option value="Kegiatan Pembiasaan Lainnya">Kegiatan Pembiasaan Lainnya</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Nama Indikator</label>
-              <input type="text" id="ind-nama" class="form-control" required placeholder="Contoh: Shalat Subuh Berjamaah / Tepat Waktu">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Deskripsi Singkat</label>
-              <input type="text" id="ind-desc" class="form-control" placeholder="Penjelasan ringan bagi santri">
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label class="form-label">Tipe Jawaban</label>
-                <select id="ind-tipe" class="form-control">
-                  <option value="CHECKBOX">Checkbox (Ya/Tidak)</option>
-                  <option value="PILIHAN">Pilihan Tingkat</option>
-                  <option value="ANGKA">Angka (Misal: Jumlah Halaman)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Periode Berlaku</label>
-                <input type="text" id="ind-periode" class="form-control" value="Pilot 2025">
-              </div>
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Indikator</button>
-          </form>
-        `);
-        document.getElementById("modal-ind-form").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          try {
-            const r = await apiCall("manageIndicators", {
-              subAction: "CREATE",
-              kategori: document.getElementById("ind-kat").value,
-              namaIndikator: document.getElementById("ind-nama").value.trim(),
-              deskripsi: document.getElementById("ind-desc").value.trim(),
-              tipeJawaban: document.getElementById("ind-tipe").value,
-              periodeBerlaku: document.getElementById("ind-periode").value.trim()
-            });
-            closeModal();
-            showToast(r.message, "success");
-            renderAdminIndikator(container);
-          } catch (err) {
-            showToast(err.message, "error");
-          }
-        });
-      });
-    }
-
-    async function renderAdminRekap(container) {
-      const res = await apiCall("getMonthlyReport", {});
-      const rows = res.data.rows || [];
-      container.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-            <div>
-              <h3>Rekapitulasi Laporan Bulanan Keseluruhan</h3>
-              <p style="font-size:0.83rem; opacity:0.8;">Ringkasan partisipasi pengisian mutaba'ah santri.</p>
-            </div>
-            <button class="btn btn-primary btn-sm no-print" onclick="window.print()">
-              <i data-lucide="printer" style="width:15px; height:15px;"></i> Cetak / Unduh PDF
-            </button>
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Santri</th>
-                  <th>Nama Santri</th>
-                  <th>Kelas</th>
-                  <th>Total Hari Mengisi</th>
-                  <th>Total Terverifikasi</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.length === 0 ? `<tr><td colspan="5" style="text-align:center;">Belum ada data laporan.</td></tr>` : rows.map(r => `
-                  <tr>
-                    <td><code>${escapeHtml(r.santriId)}</code></td>
-                    <td><strong>${escapeHtml(r.nama)}</strong></td>
-                    <td>${escapeHtml(r.kelas)}</td>
-                    <td>${r.totalHari} hari</td>
-                    <td>${r.totalVerifikasi} laporan</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    async function renderAdminPengaturan(container) {
-      const res = await apiCall("getAuditLogs", {});
-      const logs = res.data.logs || [];
-      const config = res.data.config || {};
-
-      container.innerHTML = `
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="margin-bottom:12px;">Konfigurasi Periode & Pilot</h3>
-            <form id="admin-config-form">
-              <div class="form-group">
-                <label class="form-label">Nama Periode Aktif</label>
-                <input type="text" id="cfg-periode" class="form-control" value="${escapeHtml(config.PERIODE_AKTIF || "Pilot Kelas XI (3-5 Hari)")}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Batas Hari Koreksi Santri (Hari ke belakang)</label>
-                <input type="number" id="cfg-edit-window" class="form-control" min="0" max="7" value="${escapeHtml(config.BATAS_HARI_EDIT || "2")}">
-              </div>
-              <button type="submit" class="btn btn-primary">Simpan Konfigurasi</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom:12px;">Audit Log Aktivitas Keamanan (25 Terbaru)</h3>
-            <div class="table-responsive" style="max-height:340px;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Waktu</th>
-                    <th>Aktor</th>
-                    <th>Aksi</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${logs.map(l => `
-                    <tr>
-                      <td style="font-size:0.76rem;">${escapeHtml(l.timestamp)}</td>
-                      <td style="font-size:0.8rem;"><strong>${escapeHtml(l.userId)}</strong></td>
-                      <td><span class="badge badge-pink">${escapeHtml(l.aksi)}</span></td>
-                      <td style="font-size:0.78rem;">${escapeHtml(l.detail)}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("admin-config-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        try {
-          const r = await apiCall("saveAppConfig", {
-            PERIODE_AKTIF: document.getElementById("cfg-periode").value.trim(),
-            BATAS_HARI_EDIT: document.getElementById("cfg-edit-window").value
-          });
-          showToast(r.message, "success");
-        } catch (err) {
-          showToast(err.message, "error");
-        }
-      });
-    }
-
-    // ============================================================================
-    // 8. GRAFIK CHART.JS PASTEL
-    // ============================================================================
-    function renderLineChart(canvasId, labels, values, labelTitle) {
-      const ctx = document.getElementById(canvasId);
-      if (!ctx) return;
-      if (AppState.chartInstance) {
-        AppState.chartInstance.destroy();
-      }
-      AppState.chartInstance = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels: labels || [],
-          datasets: [{
-            label: labelTitle,
-            data: values || [],
-            borderColor: "#B58F7A",
-            backgroundColor: "rgba(217, 166, 179, 0.28)",
-            borderWidth: 3,
-            pointBackgroundColor: "#D9A6B3",
-            pointBorderColor: "#795B50",
-            pointRadius: 5,
-            fill: true,
-            tension: 0.35
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              suggestedMax: 100,
-              grid: { color: "rgba(217, 166, 179, 0.2)" },
-              ticks: { color: "#795B50" }
-            },
-            x: {
-              grid: { display: false },
-              ticks: { color: "#795B50" }
-            }
-          }
-        }
-      });
-    }
+    <!-- Panggilan script -->
     <script src="js/app.js"></script>
 </body>
 </html>
